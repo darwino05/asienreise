@@ -785,6 +785,7 @@ const STOPS={
  tao:{n:'Koh Tao',st:'th',ll:[99.8381,10.0956],lab:'r',q:'Ko Tao, Thailand'},
  sam:{n:'Koh Samui',st:'th',ll:[100.0136,9.5120],lab:'r',q:'Ko Samui, Thailand'},
  hag:{n:'Ha Giang',st:'vn',ll:[104.9784,22.8233],lab:'l',q:'Ha Giang, Vietnam'},
+ cbg:{n:'Cao Bang',st:'vn',ll:[106.2577,22.6657],lab:'r',q:'Cao Bang, Vietnam'},
  kwg:{n:'Kawaguchiko (Fuji)',st:'jp',ll:[138.7567,35.5150],lab:'l',q:'Lake Kawaguchi, Fujikawaguchiko, Japan'},
  home:{n:'Zürich',st:'home',ll:[8.5492,47.4647],lab:'r',q:'Flughafen Zürich'}
 };
@@ -837,6 +838,7 @@ const CLIM={
  lan:{hi:33,lo:25,ic:'sun',rain:'wenig Regen',tip:'Trockenzeit, ruhiges Meer. Gut für Strand und Schnorcheln.'},
  rep:{hi:35,lo:24,ic:'sun',rain:'trocken',tip:'Sehr heiß am Tag. Früh starten, Hut und Wasser mitnehmen, Schultern und Knie für die Tempel bedecken.'},
  phu:{hi:33,lo:25,ic:'sun',rain:'wenig Regen',tip:'Trockenzeit, ruhige See. Bootstouren sind jetzt am verlässlichsten. Sonnencreme und Wasser mitnehmen.'},
+ cbg:{hi:19,lo:11,ic:'cloud',rain:'oft grau, Nieselregen möglich',tip:'Kühl und oft neblig, auf dem Motorrad noch kälter. Warme Jacke, Regenjacke und Handschuhe.'},
  kwg:{hi:8,lo:-2,ic:'partly',rain:'meist trocken, Schnee möglich',tip:'Kalt am Fuji-See, oft unter null in der Nacht. Warme Jacke, Mütze, Handschuhe und rutschfeste Schuhe.'},
  kaw:{hi:11,lo:2,ic:'partly',rain:'meist trocken, gelegentlich Regen',tip:'Am Meer mild, aber kalter Wind. Jacke, Schal und feste Schuhe für die Wasserfälle.'},
  pai:{hi:33,lo:14,ic:'sun',rain:'trocken',tip:'Tagsüber heiß, morgens und abends kühl. Jacke für Roller und Abend mitnehmen.'},
@@ -1247,8 +1249,16 @@ const ACTS_C=[
 ];
 /* Neue Orte der Reise "Japan & Thailand" (Stand 25.11.2026). Preise und Zeiten aus Online-Suchen, Koordinaten aus Wikipedia und OpenStreetMap.
    Tipps von SunTrips (Rundreise "Höhepunkte Japans" mit Baden in Hua Hin) sind als eigene Aktivitäten mit eigenen Worten eingearbeitet. */
-const ACTLL_JT={'knz-castle':[36.5658,136.6594],'knz-higashi':[36.5730,136.6651],'knz-omicho':[36.5719,136.6558],'knz-nagamachi':[36.5638,136.6500],'tak-hidanosato':[36.1315,137.2357],'tak-market':[36.1447,137.2579],'tak-sanmachi':[36.1409,137.2597],'tak-beef':[36.1420,137.2590],'tak-jinya':[36.1397,137.2575],'huh-takiab':[12.5147,99.9822],'huh-cicada':[12.5344,99.9662],'huh-beach':[12.5700,99.9620],'huh-phraya':[12.1976,100.0114],'tao-sairee':[10.0973,99.8278],'tao-viewpoint':[10.0601,99.8294],'tao-snorkel':null,'tao-dive':null,'sam-fisherman':[9.5587,100.0315],'sam-chaweng':[9.5320,100.0620],'sam-namuang':[9.4615,100.0080],'hak-onsen':null,'tyo-sumo':null,'tao-nangyuan':[10.1151,99.8141],'kyo-geisha':null,'kwg-chureito':[35.5012,138.8014],'kwg-ropeway':[35.5048,138.7701],'kwg-lake':[35.5245,138.7435],'kwg-oshino':[35.4601,138.8329],'kwg-onsen':null};
+const ACTLL_JT={'knz-castle':[36.5658,136.6594],'knz-higashi':[36.5730,136.6651],'knz-omicho':[36.5719,136.6558],'knz-nagamachi':[36.5638,136.6500],'tak-hidanosato':[36.1315,137.2357],'tak-market':[36.1447,137.2579],'tak-sanmachi':[36.1409,137.2597],'tak-beef':[36.1420,137.2590],'tak-jinya':[36.1397,137.2575],'huh-takiab':[12.5147,99.9822],'huh-cicada':[12.5344,99.9662],'huh-beach':[12.5700,99.9620],'huh-phraya':[12.1976,100.0114],'tao-sairee':[10.0973,99.8278],'tao-viewpoint':[10.0601,99.8294],'tao-snorkel':null,'tao-dive':null,'sam-fisherman':[9.5587,100.0315],'sam-chaweng':[9.5320,100.0620],'sam-namuang':[9.4615,100.0080],'hak-onsen':null,'tyo-sumo':null,'tao-nangyuan':[10.1151,99.8141],'kyo-geisha':null,'kwg-chureito':[35.5012,138.8014],'kwg-ropeway':[35.5048,138.7701],'kwg-lake':[35.5245,138.7435],'kwg-oshino':[35.4601,138.8329],'kwg-onsen':null,'cbg-loop':null,'cbg-mepja':null,'cbg-pacbo':[22.98,106.05],'cbg-angeleye':null,'cbg-bangioc':[22.8547,106.7236],'cbg-nguomngao':null,'cbg-maphuc':null};
 const ACTS_JT=[
+/* ---------- CAO BANG (statt Ha Giang, 13.12.2026; Preise junglebosstours.com, Ablauf easyridersvietnam.org) ---------- */
+{id:"cbg-loop",s:"cbg",c:"trip",t:"Cao-Bang-Loop mit Easy Rider (3 Tage)",q:"Cao Bang, Vietnam",d:"Drei Tage als Beifahrer auf dem Motorrad durch das Karstgebirge im Nordosten, einen UNESCO-Geopark: Pässe, Reisfelder, Dörfer der Tay und Nung, der Ban-Gioc-Wasserfall an der Grenze zu China. Ruhiger und mit weniger Verkehr als der Ha-Giang-Loop.",h:"Abholung in Hanoi ca. 11:30 oder 15:00, zurück am 3. Tag spätabends",p:"ca. 200–260 € p. P. mit Bus, Unterkünften und Essen",z:"3 Tage, 3 Nächte",w:"Limousinenbus Hanoi–Cao Bang ca. 7 Std., meist in der Tour",tips:["Klären, ob der Bus ab Hanoi und die erste Nacht in Cao Bang im Preis sind.","Warme Schichten und Handschuhe, morgens ist es auf dem Motorrad kalt.","Versicherung für Motorrad-Mitfahrer prüfen."]},
+{id:"cbg-mepja",s:"cbg",c:"nature",t:"Me-Pja-Pass (14 Kehren)",q:"Me Pia Pass, Cao Bang",d:"Eine Passstraße mit 14 engen Kehren, vom Aussichtspunkt oben sieht man das ganze Band der Straße durch die grünen Hänge.",h:"Tagsüber",p:"Frei",z:"Fotostopp",w:"Im Bezirk Thong Nong, Teil des Loops",tips:["Bei Nebel lieber am Nachmittag noch einmal schauen."]},
+{id:"cbg-pacbo",s:"cbg",c:"sight",t:"Pac Bo und Lenin-Bach",q:"Pac Bo Historical Site, Cao Bang",d:"Hier lebte Ho Chi Minh 1941 nach seiner Rückkehr nach Vietnam in einer Höhle. Heute ein Gedenkort mit einem türkisen Bach und Karstbergen ringsum.",h:"Tagsüber",p:"Kleiner Eintritt möglich",z:"1 Std.",w:"Nahe der Grenze, Teil des Loops",tips:["Ein Ort mit viel Bedeutung für Vietnamesen, ruhig und respektvoll bleiben."]},
+{id:"cbg-angeleye",s:"cbg",c:"nature",t:"Angel-Eye-Berg (Núi Mắt Thần)",q:"Angel Eye Mountain, Cao Bang",d:"Ein Berg mit einem großen runden Loch, durch das man den Himmel sieht, am Rand des Phong-Nam-Tals. Kurzer Aufstieg zum Loch möglich.",h:"Tagsüber",p:"Kleiner Eintritt",z:"1 Std.",w:"Im Bezirk Trung Khanh, Teil des Loops",tips:["Feste Schuhe, der Weg nach oben ist steil und kann rutschig sein."]},
+{id:"cbg-bangioc",s:"cbg",c:"nature",t:"Ban-Gioc-Wasserfall",q:"Ban Gioc Waterfall, Cao Bang",d:"Einer der größten Wasserfälle Südostasiens, in mehreren Stufen direkt an der Grenze zu China. Mit dem Bambusfloß fahrt ihr nah an das Wasser heran.",h:"Tagsüber",p:"45.000 VND Eintritt, Bambusfloß ca. 50.000–100.000 VND p. P.",z:"2 Std.",w:"ca. 85 km von Cao Bang, ca. 2 Std. Fahrt",tips:["Im Februar führt der Fall wenig Wasser. In der Trockenzeit wird oben meist zwischen ca. 10:30 und 13:00 Wasser abgelassen, dann ist er am vollsten.","Den Pass dabeihaben, ihr seid direkt an der Grenze."]},
+{id:"cbg-nguomngao",s:"cbg",c:"nature",t:"Nguom-Ngao-Höhle",q:"Nguom Ngao Cave, Cao Bang",d:"Große Tropfsteinhöhle ein paar Kilometer vom Ban-Gioc-Wasserfall, mit beleuchteten Hallen und einem guten Weg.",h:"Tagsüber",p:"45.000 VND",z:"1 Std.",w:"ca. 4 km vom Ban-Gioc-Wasserfall",tips:["Gut mit dem Wasserfall am selben Tag."]},
+{id:"cbg-maphuc",s:"cbg",c:"sight",t:"Ma-Phuc-Pass und Handwerksdörfer",q:"Ma Phuc Pass, Cao Bang",d:"Auf dem Rückweg über den Ma-Phuc-Pass, mit Halt in Dörfern der Nung, in denen noch Papier, Räucherstäbchen und Messer von Hand gemacht werden.",h:"Tagsüber",p:"Frei",z:"Halber Tag",w:"Zwischen Ban Gioc und Cao Bang, Teil des Loops",tips:["Kleingeld für ein Mitbringsel aus den Dörfern einstecken."]},
 /* ---------- KAWAGUCHIKO (Route vom 9.12.2026, Fakten am 13.12.2026 geprüft) ---------- */
 {id:"kwg-chureito",s:"kwg",c:"sight",t:"Chureito-Pagode mit Fuji-Blick",wp:"Arakurayama Sengen Park",q:"Chureito Pagoda, Fujiyoshida",d:"Die rote fünfstöckige Pagode im Arakurayama-Sengen-Park, dahinter der Fuji: eines der bekanntesten Motive Japans. Rund 400 Stufen führen zur Aussichtsterrasse.",h:"Park den ganzen Tag offen",p:"Eintritt frei",z:"1–1,5 Std.",w:"Fujikyu-Bahn bis Shimoyoshida, ca. 10 Min. zu Fuß bis zur Treppe",tips:["Früh am Vormittag hingehen, dann ist der Fuji am häufigsten frei und es ist noch ruhig.","Bei Schnee sind die Stufen rutschig, feste Schuhe anziehen."]},
 {id:"kwg-ropeway",s:"kwg",c:"sight",t:"Mt. Fuji Panorama-Seilbahn",q:"Mt. Fuji Panoramic Ropeway, Kawaguchiko",d:"Kurze Gondelfahrt vom Seeufer auf den Tenjo-Berg. Oben Blick über den Kawaguchi-See auf den Fuji.",h:"Täglich ca. 8:30–17:00, alle 5–10 Min.",p:"ca. 1.000 ¥ hin und zurück (600 ¥ einfach)",z:"30–60 Min.",w:"ca. 15 Min. zu Fuß vom Bahnhof Kawaguchiko",tips:["Bei Wolken am Fuji lieber später am Tag noch einmal schauen.","Preise vor Ort prüfen."]},
@@ -1739,20 +1749,20 @@ const BOARD=(()=>{
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bp]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
   return {card};
 })();
-/* ---------- Asienreise 2027, Route vom 9.12.2026 (umgesetzt 13.12.2026): Bangkok 4 N., Ao Nang 3, Koh Lanta 6, Koh Phi Phi 3, Nai Yang 1, Hanoi, Ha-Giang-Loop, Ninh Binh, Lan-Ha-Bucht, Tokyo, Kawazu, Kawaguchiko, Tokyo, Kyoto mit Nara, Osaka. Die Aufteilung im Süden Thailands ist ein Vorschlag. Den Vietnam-Teil plant Annika. ---------- */
+/* ---------- Asienreise 2027, Route vom 9.12.2026 (umgesetzt 13.12.2026, Cao-Bang-Loop statt Ha Giang seit 13.12. abends): Bangkok 4 N., Ao Nang 3, Koh Lanta 6, Koh Phi Phi 3, Nai Yang 1, Hanoi, Ha-Giang-Loop, Ninh Binh, Lan-Ha-Bucht, Tokyo, Kawazu, Kawaguchiko, Tokyo, Kyoto mit Nara, Osaka. Die Aufteilung im Süden Thailands ist ein Vorschlag. Den Vietnam-Teil plant Annika. ---------- */
 const B_START=new Date(2027,1,2);
 const B_STAGES=[
  {id:'th',name:'Thailand',from:0,to:17,intro:'Vier Nächte Bangkok mit dem Chinesischen Neujahr am 6.2. in Yaowarat, dann einmal in den Süden fliegen: drei Nächte Ao Nang bei Krabi, sechs Nächte Koh Lanta, drei Nächte Koh Phi Phi und zum Schluss eine Nacht am Nai-Yang-Strand beim Flughafen Phuket. Februar gehört an der Andamanensee zur Trockenzeit mit ruhigem Meer. Die Aufteilung im Süden ist ein Vorschlag, noch nicht fix.',
   tips:['Chinesisches Neujahr ist am Samstag 6.2. In Thailand sind rund um den 5.–14.2. mehr Gäste unterwegs, Unterkünfte und Flüge werden teurer. Dafür ist Yaowarat in Bangkok am Neujahrstag ein Fest.','Nur einmal fliegen: Bangkok–Krabi am 7.2. Danach geht es mit Booten die Inselkette entlang: Ao Nang, Koh Lanta, Koh Phi Phi, Phuket. Fahrpläne und Preise ändern sich je nach Anbieter und Saison, deshalb vor der Buchung beim Anbieter prüfen.','Fähren laut Fahrplänen im Netz: Ao Nang/Railay–Koh Lanta ca. 1,5–2,5 Std., Abfahrt ab ca. 10:30, ca. 670–1.215 THB (Minivan über Land ca. 400–820 THB, 3–4 Std.). Koh Lanta–Phi Phi ca. 1–1,5 Std., in der Hochsaison zwei Abfahrten (ca. 8–9 Uhr und 13–14 Uhr), ca. 500–750 THB. Phi Phi–Phuket (Rassada Pier) ca. 2 Std., Abfahrten u. a. um 9:00, 11:00, 14:00, 14:30, 15:30, ca. 450–700 THB.','Sechs Nächte Koh Lanta sind die ruhige Mitte der Reise: Strand, Koh Rok zum Schnorcheln, Nationalpark, Old Town und einfach mal nichts tun.','Auf Phi Phi sind Unterkünfte und Essen deutlich teurer als auf dem Festland.','Phuket ist nur eine Nacht zum Schlafen vor dem Flug: Ankunft mit der Fähre am 19.2., eine Nacht am Nai-Yang-Strand, ca. 10 Minuten vom Flughafen. Der Flug nach Hanoi geht am 20.2. erst am Nachmittag, der Vormittag ist frei.','Seit 15.9.2026 ist die visumfreie Zeit in Thailand auf 30 Tage gekürzt. Ihr bleibt mit 17 Nächten deutlich darunter.','Phuket–Hanoi: Es gibt keinen Direktflug, aber täglich Verbindungen mit einem Stopp in Bangkok. Bei Billigfliegern nur ein durchgehendes Ticket buchen.']},
- {id:'vn',name:'Vietnam',from:18,to:27,intro:'Zehn Nächte im Norden, alles ab Hanoi und ohne Extraflug: eine Nacht Hanoi zum Ankommen, vier Tage Ha-Giang-Loop als Beifahrer mit Easy Rider, eine Nacht Hanoi, zwei Nächte Ninh Binh mit Reisfeldern, Tam Coc und Trang An, eine Nacht auf dem Schiff in der Lan-Ha-Bucht und eine letzte Nacht in Hanoi. Am 2.3. der Tagflug nach Tokyo. Diesen Teil plant Annika (Hotels und Touren).',
-  tips:['Ende Februar ist es im Norden kühl: Hanoi ca. 15–22 °C, Ha Giang in den Bergen 5–12 °C und oft neblig. Warme Jacke, Regenjacke und Handschuhe mitnehmen.','Ha-Giang-Loop: Ihr fahrt als Beifahrer mit einem Easy Rider, weil ihr keinen A-Führerschein habt. Vorher klären, ob die Versicherung Motorrad-Mitfahrer abdeckt.','Hanoi–Ha Giang: Limousinenbus ca. 5,5–7 Std., Abfahrten u. a. um 7:00 und 16:00, ca. 260.000–400.000 VND. Zurück nach Hanoi fahren am Abend Limousinen (ca. 16 Uhr, Ankunft ca. 22 Uhr) und Nachtbusse. Viele Touren haben den Bus schon dabei.','Ha Giang: Seit Juni 2026 wird für Ausländer in den Grenzgebieten ein Permit von ca. 10 USD verlangt, die Tour regelt das meist. Nach einem tödlichen Unfall im April 2026 gelten strengere Regeln für Anbieter.','Ninh Binh liegt ca. 2–2,5 Std. südlich von Hanoi (Zug oder Limousinenbus). Im Februar und März sind die Reisfelder jung und grün.','Lan-Ha-Bucht: Zwei Tage und eine Nacht auf dem Schiff, ca. 105–195 USD pro Person. Die Abholung ist meist in der Hanoier Altstadt. Ob ein Transfer direkt ab Ninh Binh geht, mit dem Anbieter klären. Im Februar kann es dunstig sein, wählt einen Anbieter mit Umbuchung.','Mit österreichischem Pass braucht ihr ein E-Visum (25 USD, ca. 3 Werktage) auf evisa.gov.vn.']},
+ {id:'vn',name:'Vietnam',from:18,to:27,intro:'Zehn Nächte im Norden, alles ab Hanoi und ohne Extraflug: eine Nacht Hanoi zum Ankommen, dann der Cao-Bang-Loop mit Easy Rider (Abholung am Nachmittag in Hanoi, drei Nächte unterwegs, Ban-Gioc-Wasserfall), eine Nacht Hanoi, drei Nächte Ninh Binh mit Reisfeldern, Tam Coc und Trang An, eine Nacht auf dem Schiff in der Lan-Ha-Bucht und eine letzte Nacht in Hanoi. Am 2.3. der Tagflug nach Tokyo. Hotels und Touren plant Annika.',
+  tips:['Ende Februar ist es im Norden kühl: Hanoi ca. 15–22 °C, in Cao Bang ähnlich, in den Bergen und morgens auf dem Motorrad deutlich kälter. Warme Jacke, Regenjacke und Handschuhe mitnehmen.','Cao-Bang-Loop statt Ha Giang: ruhiger und weniger Verkehr als der bekannte Ha-Giang-Loop, mit dem Ban-Gioc-Wasserfall an der Grenze zu China, der Nguom-Ngao-Höhle, dem Angel-Eye-Berg und Dörfern der Tay und Nung.','Typischer Ablauf (z. B. Easy Riders Vietnam): Abholung in Hanoi um 11:30 oder 15:00, Limousinenbus ca. 7 Std., erste Nacht in Cao Bang, dann drei Tage auf dem Motorrad mit zwei Nächten im Homestay bzw. Gästehaus. Am dritten Tag Bus um 14 oder 16 Uhr zurück, Ankunft in Hanoi spätabends.','Ihr fahrt als Beifahrer mit einem Easy Rider, weil ihr keinen A-Führerschein habt. Vorher klären, ob die Versicherung Motorrad-Mitfahrer abdeckt. Am Ban Gioc seid ihr direkt an der Grenze, den Pass immer dabeihaben.','Ninh Binh liegt ca. 2–2,5 Std. südlich von Hanoi (Zug oder Limousinenbus). Mit drei Nächten bleibt Zeit für Tam Coc, Trang An, Mua-Höhle und einen ruhigen Tag zwischen den Reisfeldern.','Lan-Ha-Bucht: Zwei Tage und eine Nacht auf dem Schiff, ca. 105–195 USD pro Person. Die Abholung ist meist in der Hanoier Altstadt. Ob ein Transfer direkt ab Ninh Binh geht, mit dem Anbieter klären. Im Februar kann es dunstig sein, wählt einen Anbieter mit Umbuchung.','Mit österreichischem Pass braucht ihr ein E-Visum (25 USD, ca. 3 Werktage) auf evisa.gov.vn.']},
  {id:'jp',name:'Japan',from:28,to:41,intro:'Japan im Spätwinter: eine Nacht Tokyo zum Ankommen, dann Kawazu mit der frühen Kirschblüte, zwei Nächte im Ryokan am Kawaguchi-See mit Onsen und Fuji-Blick, drei Nächte Tokyo, vier Nächte Kyoto mit Nara und zum Schluss Osaka. Rechnet mit 4–13 °C, am Fuji −2 bis 8 °C und eventuell Schnee. Die normalen Kirschen (Somei Yoshino) blühen erst Ende März, nach eurem Urlaub.',
   tips:['Am ersten Tag in Tokyo Heattech und eine warme Jacke bei Uniqlo kaufen. Wandersachen braucht es nicht, warme Schichten reichen.','Kawazu: Das Fest läuft 2027 vom 6.2. bis 7.3. Die volle Blüte ist meist vom 12. bis 28.2., am 3.3. seid ihr also eher am Ende der Blüte.','Kawaguchiko statt Hakone: Der Fuji ist im Winter an 82–100 % der Vormittage zu sehen (Hakone 68–90 %), der Berg ist näher und man sieht ihn über den See. Für Fotos früh aufstehen, am Vormittag ist die Sicht am besten.','Kawazu–Kawaguchiko geht ohne Umweg über Tokyo: Zug bis Atami, weiter nach Mishima und dort der Fuji-Bus nach Kawaguchiko (ca. 1,5 Std., 2.700 ¥, stündlich, Sitzplatz reservieren). Zusammen ca. 4 Std.','Zurück nach Tokyo fährt der Fuji Excursion direkt bis Shinjuku (ca. 1 h 50, 4.200 ¥, viermal täglich). Plätze gibt es auf Eki-net einen Monat vorher ab 10 Uhr.','Seit 1.11.2026 gibt es tax-free nur noch als Rückerstattung: Im Laden den vollen Preis zahlen und vor dem Check-in am Zoll die Ware zeigen. Am Abreisetag mehr Zeit einplanen.','teamLab Planets und Shibuya Sky vorab online buchen, die Zeitfenster sind oft Tage vorher ausverkauft.','Pflaumenblüte: Yushima Tenjin in Tokyo (Mitte Februar bis Mitte März) und Kitano Tenmangu in Kyoto (Ende Februar bis Anfang März).','Der Rückflug geht am Montag 15.3. um 19:00 ab KIX. Das lässt einen Tag Puffer vor dem Büro am 17.3.']}
 ];
-const B_ORDER=['bkk','krb','lan','phi','phu','han','hag','nbh','hlb','tyo','kaw','kwg','kyo','nar','osa'];
-const B_ROUTE=['home','bkk','krb','lan','phi','phu','han','hag','han','nbh','hlb','han','tyo','kaw','kwg','tyo','kyo','nar','kyo','osa','home'];
-const B_ROUTE_DAY=[0,1,5,8,14,17,18,19,23,24,26,27,28,29,30,32,35,37,38,39,41];
-const B_SEG_DAY=[0,0,5,8,14,17,18,19,23,24,26,27,28,29,30,32,35,37,38,39,41];
+const B_ORDER=['bkk','krb','lan','phi','phu','han','cbg','nbh','hlb','tyo','kaw','kwg','kyo','nar','osa'];
+const B_ROUTE=['home','bkk','krb','lan','phi','phu','han','cbg','han','nbh','hlb','han','tyo','kaw','kwg','tyo','kyo','nar','kyo','osa','home'];
+const B_ROUTE_DAY=[0,1,5,8,14,17,18,19,22,23,26,27,28,29,30,32,35,37,38,39,41];
+const B_SEG_DAY=[0,0,5,8,14,17,18,19,22,23,26,27,28,29,30,32,35,37,38,39,41];
 const B_ROUTE_META=[null,
  ['flug','Nonstop Zürich–Bangkok, ca. 10,5 Std. (Thai TG973)'],
  ['flug','Nonstop ca. 1 h 30 (Thai Vietjet)'],
@@ -1760,8 +1770,8 @@ const B_ROUTE_META=[null,
  ['boot','Fähre ca. 1–1,5 Std., morgens und mittags'],
  ['boot','Fähre ca. 2 Std. (Speedboat ca. 1 Std.)'],
  ['flug','20.2. ab 15:30 mit Umstieg in Bangkok, an Hanoi 20:15'],
- ['bus','Limousinen-Bus ca. 6 Std.'],
- ['bus','Bus ca. 6 Std. zurück'],
+ ['bus','Limousinenbus ca. 7 Std., Abholung am Nachmittag in Hanoi'],
+ ['bus','Limousinenbus ca. 7 Std. zurück, an Hanoi spätabends'],
  ['bus','Zug oder Bus ca. 2–2,5 Std.'],
  ['bus','Transfer zum Hafen, ca. 3 Std.'],
  ['bus','Rückfahrt nach Hanoi ca. 2,5–3,5 Std.'],
@@ -1794,13 +1804,13 @@ const B_DAYS=[
  ['Koh Phi Phi','phi','Freier Inseltag: Strand, Schnorcheln oder Kajak; abends Feuershow am Loh Dalum Beach'],
  ['→ Phuket (Nai Yang)','phu','Fähre nach Phuket (ab 9:00, ca. 2 Std., Rassada Pier), dann Taxi nach Nai Yang; Nachmittag am Strand und Sonnenuntergang'],
  ['→ Hanoi','han','Vormittag frei am Strand, Flug Phuket 15:30 → Hanoi 20:15 mit Umstieg in Bangkok; spätes Essen in der Altstadt'],
- ['→ Ha Giang','hag','Bus Hanoi–Ha Giang (ca. 6 Std.); Tour abholen und Motorrad-Briefing'],
- ['Ha-Giang-Loop','hag','Tag 1: Quan Ba, Yen Minh, Dong Van; Übernachtung im Homestay'],
- ['Ha-Giang-Loop','hag','Tag 2: Dong Van, Mã-Pí-Lèng-Pass, Nho-Que-Fluss, Meo Vac'],
- ['Ha-Giang-Loop','hag','Tag 3: Du-Già-Region mit Wasserfall und Reisterrassen; Homestay'],
- ['→ Hanoi','han','Tag 4: zurück nach Ha Giang, dann Bus nach Hanoi (Limousine ca. 16 Uhr, an ca. 22 Uhr)'],
- ['→ Ninh Binh','nbh','Zug oder Bus nach Ninh Binh (ca. 2–2,5 Std.); Tam Coc mit dem Fahrrad durch die Reisfelder, Mua-Höhle zum Sonnenuntergang'],
+ ['→ Cao Bang','cbg','Vormittag frei in Hanoi, Abholung am Nachmittag (ca. 15 Uhr), Limousinenbus nach Cao Bang (ca. 7 Std.), Nacht in Cao Bang'],
+ ['Cao-Bang-Loop','cbg','Tag 1 mit Easy Rider: Dörfer um Thong Nong, Me-Pja-Pass mit 14 Kehren; Homestay bei einer Tay-Familie (Reihenfolge je nach Anbieter)'],
+ ['Cao-Bang-Loop','cbg','Tag 2: Pac Bo, Angel-Eye-Berg, Ban-Gioc-Wasserfall mit dem Bambusfloß, Nguom-Ngao-Höhle; Gästehaus am Wasserfall'],
+ ['→ Hanoi','han','Tag 3: Ma-Phuc-Pass, Papier- und Räucherstäbchen-Dörfer, zurück nach Cao Bang; Bus um ca. 14 oder 16 Uhr, an Hanoi spätabends'],
+ ['→ Ninh Binh','nbh','Ausschlafen, mittags Zug oder Bus nach Ninh Binh (ca. 2–2,5 Std.); Tam Coc mit dem Fahrrad durch die Reisfelder'],
  ['Ninh Binh','nbh','Trang An mit dem Ruderboot, Hoa Lu; nachmittags Reisfelder und Dörfer'],
+ ['Ninh Binh','nbh','Ruhiger Tag: Bai-Dinh-Pagode oder Fahrrad, Mua-Höhle zum Sonnenuntergang'],
  ['→ Lan-Ha-Bucht','hlb','Transfer zum Hafen (ca. 3 Std.); Schiff, Kajak und Sonnenuntergang, Nacht an Bord'],
  ['Lan-Ha-Bucht → Hanoi','han','Sonnenaufgang an Deck, gegen Mittag zurück am Hafen, Rückfahrt nach Hanoi; Hoan-Kiem-See, Streetfood-Tour, Egg Coffee'],
  ['→ Tokyo','tyo','Tagflug HK Express 09:35 ab Hanoi, Ankunft Narita 19:05, Zug ins Zentrum (ca. 1 Std.), Einchecken'],
@@ -1826,9 +1836,9 @@ const B_SEED=[
  {id:'s4',k:'stay',stop:'phi',a:14,b:16,t:'Koh Phi Phi'},
  {id:'s5',k:'stay',stop:'phu',a:17,b:17,t:'Nai Yang (Phuket)'},
  {id:'s6',k:'stay',stop:'han',a:18,b:18,t:'Hanoi (Ankunft)'},
- {id:'s7',k:'stay',stop:'hag',a:19,b:22,t:'Ha Giang und Homestays'},
- {id:'s8',k:'stay',stop:'han',a:23,b:23,t:'Hanoi (nach dem Loop)'},
- {id:'s16',k:'stay',stop:'nbh',a:24,b:25,t:'Ninh Binh'},
+ {id:'s7',k:'stay',stop:'cbg',a:19,b:21,t:'Cao Bang und Homestays (in der Tour)'},
+ {id:'s8',k:'stay',stop:'han',a:22,b:22,t:'Hanoi (nach dem Loop, späte Ankunft)'},
+ {id:'s16',k:'stay',stop:'nbh',a:23,b:25,t:'Ninh Binh'},
  {id:'s9',k:'stay',stop:'hlb',a:26,b:26,t:'Schiff in der Lan-Ha-Bucht'},
  {id:'s10',k:'stay',stop:'han',a:27,b:27,t:'Hanoi (Nacht vor dem Flug nach Tokyo)'},
  {id:'s11',k:'stay',stop:'tyo',a:28,b:28,t:'Tokyo (Ankunft)'},
@@ -1843,9 +1853,9 @@ const B_SEED=[
  {id:'l3',k:'leg',ty:'boot',a:14,from:'Koh Lanta',to:'Koh Phi Phi',t:'Fähre ca. 8–9 Uhr, ca. 1–1,5 Std., ca. 13–19 € p. P. Auf 12go.asia buchen'},
  {id:'l4',k:'leg',ty:'boot',a:17,from:'Koh Phi Phi',to:'Phuket',t:'Fähre ab 9:00 nach Rassada Pier, ca. 2 Std., ca. 20 € p. P. Auf 12go.asia buchen. Danach Taxi nach Nai Yang beim Flughafen'},
  {id:'l5',k:'leg',ty:'flug',a:18,from:'Phuket',to:'Hanoi',t:'Thai AirAsia FD3026 + FD644, 15:30 → 20:15, Umstieg Don Mueang (1 h 30). Ca. 175 € p. P. + Koffer (Stand 13.12.2026). Auf airasia.com als eine Buchung nehmen'},
- {id:'l6',k:'leg',ty:'bus',a:19,from:'Hanoi',to:'Ha Giang',t:'Limousinenbus, ca. 6 Std., ab ca. 10–13 € p. P. Oft in der Loop-Tour inklusive'},
- {id:'l7',k:'leg',ty:'bus',a:23,from:'Ha Giang',to:'Hanoi',t:'Limousinenbus ca. 16 Uhr, ca. 6 Std., ca. 10–15 € p. P. Oft in der Tour inklusive'},
- {id:'l16',k:'leg',ty:'bus',a:24,from:'Hanoi',to:'Ninh Binh',t:'Zug oder Limousinenbus, ca. 2–2,5 Std. Plant Annika'},
+ {id:'l6',k:'leg',ty:'bus',a:19,from:'Hanoi',to:'Cao Bang',t:'Limousinenbus, Abholung in Hanoi ca. 15 Uhr (manche Anbieter auch 11:30), ca. 7 Std. Meist in der Loop-Tour inklusive'},
+ {id:'l7',k:'leg',ty:'bus',a:22,from:'Cao Bang',to:'Hanoi',t:'Limousinenbus ca. 14 oder 16 Uhr, ca. 7 Std., an Hanoi spätabends. Meist in der Tour inklusive'},
+ {id:'l16',k:'leg',ty:'bus',a:23,from:'Hanoi',to:'Ninh Binh',t:'Zug oder Limousinenbus, ca. 2–2,5 Std. Plant Annika'},
  {id:'l8',k:'leg',ty:'bus',a:26,from:'Ninh Binh',to:'Lan-Ha-Bucht',t:'Transfer zum Hafen, ca. 3 Std. Mit dem Schiffsanbieter klären, ob die Abholung in Ninh Binh oder in Hanoi ist'},
  {id:'l9',k:'leg',ty:'bus',a:27,from:'Lan-Ha-Bucht',to:'Hanoi',t:'Rücktransfer, ca. 2,5–3,5 Std. Meist im Schiffspreis'},
  {id:'l10',k:'leg',ty:'flug',a:28,from:'Hanoi',to:'Tokyo',t:'HK Express UO541 + UO650, 09:35 → Narita 19:05, Umstieg Hongkong (1 h 25). Ca. 213 € p. P. + Koffer (Stand 13.12.2026). Auf hkexpress.com mit U-Connect buchen (Gepäck wird durchgecheckt)'},
@@ -1857,7 +1867,7 @@ const B_SEED=[
  {id:'l15',k:'leg',ty:'flug',a:41,booked:1,from:'Osaka (KIX)',to:'Zürich',t:'Shanghai Airlines FM822 + China Eastern MU255, 19:00 → ZRH 06:55 (+1), Umstieg Shanghai Pudong (5 h 10), ca. 19 h 55. Gebucht über Gotogate (zusammen mit dem Hinflug). Zum Flughafen KIX mit dem Zug (Haruka)'},
  {id:'a1',k:'act',a:3,t:'Thai-Kochkurs in Bangkok',stop:'bkk'},
  {id:'a2',k:'act',a:15,t:'Bootstour Maya Bay und Pileh Lagoon',stop:'phi'},
- {id:'a4',k:'act',a:20,t:'Ha-Giang-Loop-Tour (Easy Rider, 4 Tage)',stop:'hag'},
+ {id:'a4',k:'act',a:19,t:'Cao-Bang-Loop (Easy Rider, 3 Tage, Abholung in Hanoi)',stop:'cbg'},
  {id:'a5',k:'act',a:26,t:'Lan-Ha-Bucht: Schiff mit Übernachtung',stop:'hlb'},
  {id:'a6',k:'act',a:33,t:'teamLab Planets (Zeitfenster buchen)',stop:'tyo'},
  {id:'a7',k:'act',a:29,t:'Kawazu-Kirschblüte und Onsen',stop:'kaw'},
@@ -1868,8 +1878,8 @@ const B_FRIST=[
  {d:'2026-12-20',t:'Die drei Kurzflüge buchen',s:'Sie fixieren die Daten: Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2., 15:30 über Bangkok) und Hanoi–Tokyo (2.3., HK Express 09:35 mit U-Connect). Rund um den 6.2. ist es teurer.'},
  {d:'2026-12-22',t:'Japan-Unterkünfte buchen, Kyoto zuerst',s:'Kostenlos stornierbar. Kyoto wird am schnellsten voll, danach Kawaguchiko (Ryokan mit Fuji-Blick), Kawazu, Tokyo und Osaka.'},
  {d:'2026-12-31',t:'Unterkünfte Thailand buchen',s:'Vor allem rund um das Chinesische Neujahr (5.–14.2.): Bangkok, Ao Nang, Koh Lanta. Kostenlos stornierbar wählen.'},
- {d:'2027-01-05',t:'Vietnam: Ha-Giang-Tour und Schiff buchen (Annika)',s:'Ha-Giang-Loop 21.–25.2. mit Easy Rider, Schiff in der Lan-Ha-Bucht am 28.2. Klären, ob die Abholung in Ninh Binh möglich ist.'},
- {d:'2027-01-15',t:'Reiseversicherung abschließen',s:'Über durchblicker.at vergleichen: Kranken, Reiseschutz und Storno. Motorrad-Mitfahrer (Ha Giang) abdecken. Spätestens 15 Tage vor Abreise.'},
+ {d:'2027-01-05',t:'Vietnam: Cao-Bang-Tour und Schiff buchen (Annika)',s:'Cao-Bang-Loop mit Easy Rider, Abholung am 21.2. nachmittags in Hanoi, zurück am 24.2. spätabends. Schiff in der Lan-Ha-Bucht am 28.2., klären, ob die Abholung in Ninh Binh möglich ist. Kostenlos stornierbar buchen.'},
+ {d:'2027-01-15',t:'Reiseversicherung abschließen',s:'Über durchblicker.at vergleichen: Kranken, Reiseschutz und Storno. Motorrad-Mitfahrer (Cao Bang) abdecken. Spätestens 15 Tage vor Abreise.'},
  {d:'2027-01-20',t:'Fähren prüfen und buchen',s:'Ao Nang–Koh Lanta (10.2.), Koh Lanta–Phi Phi (16.2.) und Phi Phi–Phuket (19.2.). In der Hochsaison vorab buchen.'},
  {d:'2027-01-30',t:'Vietnam-E-Visum beantragen',s:'25 USD, ca. 3 Werktage. Spätestens 2–3 Wochen vor der Einreise am 20.2.'},
  {d:'2027-01-31',t:'Thailand: Einreisekarte TDAC',s:'Pflicht, innerhalb von 72 h vor Ankunft (3.2.) ausfüllen.'},
@@ -1880,13 +1890,13 @@ const B_FRIST=[
  {d:'2027-02-16',t:'Shinkansen Tokyo–Kyoto buchen',s:'EX Hayatoku 21 in der SmartEX-App, bis 21 Tage vor der Fahrt am 9.3.'},
  {d:'2027-02-25',t:'Japan: Visit Japan Web',s:'Optional, beschleunigt die Einreise. Vor dem Flug nach Tokyo (2.3.).'}
 ];
-const B_BOOK=['Langstreckenflüge Zürich → Bangkok (Di 2.2.) und Osaka → Zürich (Mo 15.3.). Erledigt über Gotogate','Die drei Kurzflüge: Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2.), Hanoi–Tokyo (2.3., Tagflug mit U-Connect)','Japan-Unterkünfte kostenlos stornierbar, Kyoto zuerst, dann Kawaguchiko-Ryokan mit Fuji-Blick','Thailand-Unterkünfte, vor allem rund ums Neujahr (5.–14.2.)','Vietnam: Ha-Giang-Tour (Easy Rider) und Schiff in der Lan-Ha-Bucht (Annika)','Reiseversicherung über durchblicker.at (Kranken, Reiseschutz, Storno, Motorrad-Mitfahrer)','Vietnam-E-Visum, Thailand TDAC (72 h vorher), Visit Japan Web','Fähren Ao Nang–Lanta, Lanta–Phi Phi und Phi Phi–Phuket','Züge Japan: Odoriko, Fuji Excursion, Shinkansen','teamLab Planets und Shibuya Sky vorab buchen'];
+const B_BOOK=['Langstreckenflüge Zürich → Bangkok (Di 2.2.) und Osaka → Zürich (Mo 15.3.). Erledigt über Gotogate','Die drei Kurzflüge: Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2.), Hanoi–Tokyo (2.3., Tagflug mit U-Connect)','Japan-Unterkünfte kostenlos stornierbar, Kyoto zuerst, dann Kawaguchiko-Ryokan mit Fuji-Blick','Thailand-Unterkünfte, vor allem rund ums Neujahr (5.–14.2.)','Vietnam: Cao-Bang-Loop (Easy Rider) und Schiff in der Lan-Ha-Bucht (Annika)','Reiseversicherung über durchblicker.at (Kranken, Reiseschutz, Storno, Motorrad-Mitfahrer)','Vietnam-E-Visum, Thailand TDAC (72 h vorher), Visit Japan Web','Fähren Ao Nang–Lanta, Lanta–Phi Phi und Phi Phi–Phuket','Züge Japan: Odoriko, Fuji Excursion, Shinkansen','teamLab Planets und Shibuya Sky vorab buchen'];
 const B_ENTRY=[
  {st:'th',n:'Thailand',r:'Visumfrei, seit 15.9.2026 nur noch bis 30 Tage (vorher 60). Digitale Einreisekarte TDAC ist Pflicht.',w:'TDAC innerhalb von 72 h vor Ankunft'},
  {st:'vn',n:'Vietnam',r:'E-Visum nötig (25 USD, ca. 3 Werktage). Österreich steht nicht auf der Liste der Länder mit 45 Tagen visumfrei.',w:'Mindestens 2–3 Wochen vorher auf evisa.gov.vn'},
  {st:'jp',n:'Japan',r:'Visumfrei bis 90 Tage. Visit Japan Web ist optional und beschleunigt die Einreise. Die geplante Einreise-Genehmigung JESTA kommt frühestens 2028.',w:'Vor dem Flug nach Tokyo'}
 ];
-const B_RECO=['Die Route vom 9.12.2026: Thailand 17 Nächte, Nordvietnam 10 Nächte, Japan 13 Nächte, zusammen 40 Nächte. Südostasien zuerst, Japan zuletzt, weil die frühe Blüte (Kawazu, Pflaumen) Ende Februar und Anfang März zu sehen ist.','Nur einmal in den Süden fliegen (Bangkok–Krabi), danach Boote entlang der Inselkette. Koh Lanta bekommt sechs Nächte als ruhige Mitte der Reise. Die Aufteilung im Süden ist ein Vorschlag.','Drei Kurzflüge: Bangkok–Krabi, Phuket–Hanoi und Hanoi–Tokyo (2.3. am Tag mit Umstieg in Hongkong). Dazwischen Fähre, Bus, Zug und Shinkansen.','Vietnam ganz ohne Extraflug: Hanoi, Ha-Giang-Loop als Beifahrer mit Easy Rider, Ninh Binh mit Reisfeldern und eine Nacht auf dem Schiff in der Lan-Ha-Bucht. Den Teil plant Annika.','Kawaguchiko statt Hakone: Der Fuji ist im Winter an 82–100 % der Vormittage zu sehen (Hakone 68–90 %), näher am Berg und mit Blick über den See. Ryokan mit Onsen und Fuji-Blick, Chureito-Pagode am Morgen.','Kawazu liegt am 3.3. eher am Ende der Blüte (volle Blüte meist 12.–28.2.). Das Fest läuft bis 7.3.','Alles kostenlos stornierbar buchen, solange die Route nicht ganz fix ist. Das kostet im Median ca. 9 % mehr, für die ganze Reise ca. 200–280 €, in Thailand oft gar nichts.','Reihenfolge: 1. die drei Kurzflüge, 2. Japan-Unterkünfte (Kyoto zuerst), 3. Thailand-Unterkünfte rund ums Neujahr, 4. Vietnam-Touren, 5. Versicherung, 6. E-Visum, TDAC und Visit Japan Web.','Fushimi Inari und Nishiki-Markt vor 9 Uhr besuchen, danach wird es sehr voll.','Golden Gai in Tokyo am besten ab etwa 20 Uhr. Viele Bars haben eine kleine Sitzgebühr und nur wenige Plätze.'];
+const B_RECO=['Die Route vom 9.12.2026: Thailand 17 Nächte, Nordvietnam 10 Nächte, Japan 13 Nächte, zusammen 40 Nächte. Südostasien zuerst, Japan zuletzt, weil die frühe Blüte (Kawazu, Pflaumen) Ende Februar und Anfang März zu sehen ist.','Nur einmal in den Süden fliegen (Bangkok–Krabi), danach Boote entlang der Inselkette. Koh Lanta bekommt sechs Nächte als ruhige Mitte der Reise. Die Aufteilung im Süden ist ein Vorschlag.','Drei Kurzflüge: Bangkok–Krabi, Phuket–Hanoi und Hanoi–Tokyo (2.3. am Tag mit Umstieg in Hongkong). Dazwischen Fähre, Bus, Zug und Shinkansen.','Vietnam ganz ohne Extraflug: Hanoi, Cao-Bang-Loop als Beifahrer mit Easy Rider (ruhiger als Ha Giang, mit dem Ban-Gioc-Wasserfall), drei Nächte Ninh Binh mit Reisfeldern und eine Nacht auf dem Schiff in der Lan-Ha-Bucht. Den Teil plant Annika.','Kawaguchiko statt Hakone: Der Fuji ist im Winter an 82–100 % der Vormittage zu sehen (Hakone 68–90 %), näher am Berg und mit Blick über den See. Ryokan mit Onsen und Fuji-Blick, Chureito-Pagode am Morgen.','Kawazu liegt am 3.3. eher am Ende der Blüte (volle Blüte meist 12.–28.2.). Das Fest läuft bis 7.3.','Alles kostenlos stornierbar buchen, solange die Route nicht ganz fix ist. Das kostet im Median ca. 9 % mehr, für die ganze Reise ca. 200–280 €, in Thailand oft gar nichts.','Reihenfolge: 1. die drei Kurzflüge, 2. Japan-Unterkünfte (Kyoto zuerst), 3. Thailand-Unterkünfte rund ums Neujahr, 4. Vietnam-Touren, 5. Versicherung, 6. E-Visum, TDAC und Visit Japan Web.','Fushimi Inari und Nishiki-Markt vor 9 Uhr besuchen, danach wird es sehr voll.','Golden Gai in Tokyo am besten ab etwa 20 Uhr. Viele Bars haben eine kleine Sitzgebühr und nur wenige Plätze.'];
 const B_BKT=[['lang','Langstreckenflug'],['inner','Flüge, Züge & Fähren Asien'],['th','Thailand'],['vn','Vietnam'],['jp','Japan'],['misc','Versicherung, Visa, Puffer']];
 const B_BUCKETS={lang:2125,inner:1200,th:1790,vn:1380,jp:2850,misc:1120};
 const B_DAYACTS=[
@@ -1910,12 +1920,12 @@ const B_DAYACTS=[
  [],
  ['han-biahoi'],
  [],
- ['hag-loop'],
- ['hag-mapileng'],
- [],
- [],
- ['nbh-tamcoc','nbh-mua'],
+ ['cbg-loop','cbg-mepja'],
+ ['cbg-pacbo','cbg-angeleye','cbg-bangioc','cbg-nguomngao'],
+ ['cbg-maphuc'],
+ ['nbh-tamcoc'],
  ['nbh-trangan','nbh-hoalu'],
+ ['nbh-baidinh','nbh-mua'],
  ['hlb-cruise','hlb-kayak'],
  ['hlb-sunrise','han-hoankiem','han-foodtour','han-eggcoffee'],
  [],
@@ -1953,8 +1963,7 @@ const B_COSTX={
   {leg:'Boot Ao Nang → Koh Lanta',price:'ca. 17–31 € (670–1.215 THB)',tip:'Ca. 1,5–2,5 Std., Abfahrt ab ca. 10:30. Alternative Minivan über Land ca. 3–4 Std. für ca. 400–820 THB.'},
   {leg:'Fähre Koh Lanta → Koh Phi Phi',price:'ca. 13–19 € (500–750 THB)',tip:'Ca. 1–1,5 Std., in der Hochsaison zwei Abfahrten (ca. 8–9 und 13–14 Uhr).'},
   {leg:'Fähre Koh Phi Phi → Phuket (Rassada Pier)',price:'ca. 12–19 € (450–700 THB)',tip:'Ca. 2 Std. Abfahrten u. a. 9:00, 11:00, 14:00, 14:30, 15:30.'},
-  {leg:'Bus Hanoi ↔ Ha Giang',price:'ca. 10–16 € je Strecke (260.000–400.000 VND)',tip:'Limousinenbus ca. 5,5–7 Std. Oft in der Loop-Tour inklusive.'},
-  {leg:'Ha-Giang-Loop (4 Tage mit Easy Rider)',price:'ca. 180–300 €',tip:'Meist mit Übernachtung und Essen. Permit ca. 10 USD kommt oft dazu.'},
+  {leg:'Cao-Bang-Loop, 3 Tage mit Easy Rider',price:'ca. 200–260 € p. P.',tip:'Easy Riders Vietnam ca. 230 € inkl. Bus ab und nach Hanoi, Unterkünften, Essen und Eintritten. Auf GetYourGuide ca. 197–231 € (kostenlos stornierbar, am 13.12.2026). Vor dem Buchen klären, ob der Bus ab Hanoi dabei ist.'},
   {leg:'Hanoi → Ninh Binh',price:'ca. 5–15 €',tip:'Zug oder Limousinenbus, ca. 2–2,5 Std. Plant Annika.'},
   {leg:'Lan-Ha-Bucht: Schiff, 2 Tage mit Übernachtung',price:'ca. 100–180 € (105–195 USD)',tip:'Mahlzeiten und Kajak oft dabei, der Transfer teils extra (ca. 25 USD).'},
   {leg:'Odoriko Tokyo → Kawazu',price:'ca. 25–45 €',tip:'Direktzug, Sitzplatz auf Eki-net reservieren.'},
@@ -1967,7 +1976,7 @@ const B_COSTX={
   {n:'Flüge, Züge, Fähren und Busse in Asien (3 Flüge, 3 Fähren)',lo:600,mid:760,hi:950,spar:'Billigflieger ohne Gepäck, Fähren statt Speedboat, Bus wo es passt.',mehr:'Linienflüge mit Gepäck, Speedboat, Sitzplätze.'},
   {n:'Unterkunft (40 Nächte)',lo:950,mid:1375,hi:1900,spar:'In Thailand und Vietnam ca. 20–35 € pro Nacht für zwei, in Japan einfache Hotels.',mehr:'Resorts auf den Inseln, Ryokan in Kawazu und Kawaguchiko, Kyoto zentral.'},
   {n:'Essen und Trinken',lo:480,mid:760,hi:1300,spar:'Streetfood, Konbini-Frühstück, Mittagsmenüs in Japan.',mehr:'Restaurants, Izakaya, Golden-Gai-Abende, Ryokan-Dinner.'},
-  {n:'Aktivitäten und Eintritte',lo:330,mid:520,hi:950,spar:'Tempel, Märkte und Strände statt Touren.',mehr:'Maya-Bay-Boot, Koh Rok, Ha-Giang-Tour, Schiff in der Lan-Ha-Bucht, teamLab, Kochkurs.'},
+  {n:'Aktivitäten und Eintritte',lo:330,mid:520,hi:950,spar:'Tempel, Märkte und Strände statt Touren.',mehr:'Maya-Bay-Boot, Koh Rok, Cao-Bang-Loop, Schiff in der Lan-Ha-Bucht, teamLab, Kochkurs.'},
   {n:'Lokaler Transport',lo:260,mid:380,hi:600,spar:'Metro, Bus, Songthaew, Einzeltickets.',mehr:'Taxi und Grab, Mietroller auf Lanta.'},
   {n:'Visa, eSIM, Versicherung',lo:140,mid:200,hi:290,spar:'Nur das Vietnam-E-Visum (ca. 25 USD) ist Pflicht.',mehr:'Versicherung mit Rücktransport und Motorrad-Mitfahrer.'},
   {n:'Puffer und Mitbringsel',lo:100,mid:200,hi:500,spar:'Nur das Nötigste kaufen.',mehr:'Souvenirs, Kleidung, Duty-Free.'}
@@ -1981,7 +1990,8 @@ const B_QUELLEN=[
  {t:'Fähre Koh Lanta–Phi Phi (Trip Store Krabi)',u:'https://www.tripstorekrabi.com/Transfers/From-Koh-Lanta/To-Koh-Phi-Phi/By-Lanta-Petpailin',s:'In der Hochsaison zwei Abfahrten am Tag, ca. 600 THB.'},
  {t:'Fähren Phi Phi–Phuket (Rassada Pier)',u:'https://rassadapier.net/_new_ferry_from_phiphi_to_phuket.php',s:'Abfahrten u. a. 9:00, 11:00, 14:00, 14:30, 15:30. Fahrpläne bitte beim Anbieter bestätigen.'},
  {t:'Ao Nang nach Koh Lanta: Boot und Minivan',u:'https://www.smartenplus.co.th/blog/ao-nang-to-koh-lanta-the-best-ways-to-travel-by-sea-or-road',s:'Boot ca. 1,5–2,5 Std., Minivan 3–4 Std.'},
- {t:'Bus Hanoi–Ha Giang (Ha Giang Expeditions)',u:'https://hagiangexpeditions.com/bus-to-ha-giang-schedule/',s:'Limousinenbus und Nachtbus, Zeiten und Preise je Anbieter.'},
+ {t:'Cao-Bang-Loop mit Easy Rider (Easy Riders Vietnam)',u:'https://www.easyridersvietnam.org/tour/cao-bang-loop-easy-rider/',s:'3 Tage, Abholung in Hanoi 11:30 oder 15:00, Rückbus 14 oder 16 Uhr, ca. 230 € p. P.'},
+ {t:'Cao-Bang-Loop 3 Tage (GetYourGuide)',u:'https://www.getyourguide.com/cao-bang-city-l190350/cao-bang-loop-tour-3-days-2-nights-with-local-guide-t1043183/',s:'Ca. 197 € p. P., 4,8 Sterne bei 13 Bewertungen, kostenlos stornierbar.'},
  {t:'Lan-Ha-Bucht 2 Tage und 1 Nacht (GetYourGuide)',u:'https://www.getyourguide.com/hanoi-l205/hanoi-2-days-ha-long-lan-ha-bay-5-star-cruise-with-balcony-t205941/',s:'Beispiel für Preise und Abholung in Hanoi.'},
  {t:'Kawazu-Kirschblütenfest 2027 (Japan Cheapo)',u:'https://japancheapo.com/events/kawazu-cherry-blossom-festival/',s:'Zeitraum Anfang Februar bis Anfang März 2027, genaue Termine bei der Stadt prüfen.'},
  {t:'Eure Google-Maps-Liste „Asien“',u:'https://maps.app.goo.gl/i3CsMdWrLjfdiZds9',s:'Grundlage der Reise: 49 Orte, davon die meisten im Tagesplan.'},
@@ -1994,8 +2004,6 @@ const B_QUELLEN=[
  {t:'Welcher Wochentag ist am günstigsten zum Fliegen?',u:'https://www.afar.com/magazine/expedia-data-shows-new-best-day-to-book-cheaper-flights',s:'Aktuelle Daten sind uneinig: Mittwoch, Donnerstag oder Freitag vorn, Dienstag ist leerer.'},
  {t:'Thailand: Visumfreiheit auf 30 Tage gekürzt',u:'https://www.ttgasia.com/2026/09/08/thailand-cuts-visa-free-stay-to-30-days-for-60-countries/',s:'Gilt seit 15.9.2026.'},
  {t:'Japan: neue Duty-Free-Regel ab 1.11.2026',u:'https://www.japan-guide.com/news/tax-free-shopping.html',s:'Steuer wird erst bei der Ausreise erstattet.'},
- {t:'Ha-Giang-Loop: Permit und Regeln 2026 (Time Out)',u:'https://www.timeout.com/asia/news/ha-giang-loop-permits-what-travellers-need-to-know-before-riding-vietnams-famous-mountain-route-061426',s:'Border Area Entry Permit, Hinweise für Reisende.'},
- {t:'Ha-Giang-Loop: strengere Sicherheitsregeln (Tuoi Tre)',u:'https://news.tuoitre.vn/vietnam-tightens-safety-rules-on-ha-giang-loop-motorbike-tours-103260415184453028.htm',s:'Nach einem tödlichen Unfall im April 2026.'},
  {t:'Bus Mishima–Kawaguchiko (japan-guide)',u:'https://www.japan-guide.com/bus/gotemba.html',s:'Stündlich, ca. 1,5 Std., 2.700 ¥, Sitzplatz reservieren.'},
  {t:'Fuji Excursion: Fahrplan und Preise (Ekitan)',u:'https://ekitan.com/en/article/fujikaiyu',s:'Shinjuku–Kawaguchiko ca. 1 h 50, 4.200 ¥, Eki-net einen Monat vorher.'},
  {t:'Mt. Fuji Panorama-Seilbahn (japan-guide)',u:'https://japan-guide.com/e/e6916.html',s:'8:30–17:00, hin und zurück ca. 1.000 ¥.'},
@@ -2711,7 +2719,7 @@ ACTS.forEach(a=>{
 const mapsU=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.q||a.t);
 const dirU=a=>'https://www.google.com/maps/dir/?api=1&destination='+(a.ll?a.ll[0]+','+a.ll[1]:encodeURIComponent(a.q||a.t));
 /* ---------- Planung: Muss/Kann und Tag wechseln ---------- */
-const MUST_DEF=new Set(['krb-monkeytrail','phi-maya','phu-phangnga','hag-loop','kaw-sakura','kyo-fushimi','tyo-teamlab','bkk-grandpalace','hoi-lanterns','tyo-shibuyasky','nar-deer','osa-dotonbori','bkk-yaowarat','kwg-chureito']);
+const MUST_DEF=new Set(['krb-monkeytrail','phi-maya','phu-phangnga','cbg-bangioc','kaw-sakura','kyo-fushimi','tyo-teamlab','bkk-grandpalace','hoi-lanterns','tyo-shibuyasky','nar-deer','osa-dotonbori','bkk-yaowarat','kwg-chureito']);
 const prioOf=id=>{const p=store&&store.pl&&store.pl[id];return (p&&p.p)||(MUST_DEF.has(id)?'must':'can')};
 function DA(i){
   const pl=(store&&store.pl)||{};
@@ -2852,7 +2860,7 @@ function eurize(t){
 }
 
 const TRIPS={
- b:{id:'b',key:'asien27b',name:'Asienreise',tag:'Route vom 9.12.: Nordvietnam mit Ninh Binh, Japan mit Kawaguchiko',start:B_START,stages:B_STAGES,order:B_ORDER,route:B_ROUTE,routeDay:B_ROUTE_DAY,segDay:B_SEG_DAY,routeMeta:B_ROUTE_META,days:B_DAYS,seed:B_SEED,frist:B_FRIST,book:B_BOOK,entry:B_ENTRY,reco:B_RECO,bkt:B_BKT,dayacts:B_DAYACTS,
+ b:{id:'b',key:'asien27b',name:'Asienreise',tag:'Nordvietnam mit Cao-Bang-Loop und Ninh Binh, Japan mit Kawaguchiko',start:B_START,stages:B_STAGES,order:B_ORDER,route:B_ROUTE,routeDay:B_ROUTE_DAY,segDay:B_SEG_DAY,routeMeta:B_ROUTE_META,days:B_DAYS,seed:B_SEED,frist:B_FRIST,book:B_BOOK,entry:B_ENTRY,reco:B_RECO,bkt:B_BKT,dayacts:B_DAYACTS,
   viewkeys:['world','all','th','vn','jp'],viewAll:{n:'Asien',bb:[95,3.5,143,41],lvl:0},
   reglbl:[['th','THAILAND',99.4,11.2,'middle'],['vn','VIETNAM',110,18.6,'start'],['jp','JAPAN',140.8,32.6,'middle']],
   buckets:B_BUCKETS,first:'bkk',last:'osa',
@@ -2861,7 +2869,7 @@ const TRIPS={
   costTip:'Größte Hebel: Klasse 1 in Thailand und Vietnam (ca. 20–35 € pro Nacht für zwei), Fähren statt Speedboat und Flüge nur dort, wo der Landweg über sechs Stunden dauert.',
   flight:'Zürich → Bangkok (Di 2.2., nonstop) und Osaka → Zürich (Mo 15.3., über Shanghai) sind gebucht. Dazwischen Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2., Umstieg Bangkok) und Hanoi–Tokyo (2.3., Tagflug mit Umstieg Hongkong). Fähren, Busse, Odoriko, Fuji-Bus, Fuji Excursion und Shinkansen übernehmen den Rest.',
   costx:B_COSTX,board:B_BOARD,quellen:B_QUELLEN,
-  quellenNote:'Die Reise folgt eurer Route vom 9.12.2026: Bangkok mit Chinesischem Neujahr, Süden mit Ao Nang, Koh Lanta und Koh Phi Phi, Nordvietnam mit Ha-Giang-Loop, Ninh Binh und Lan-Ha-Bucht, Japan mit Kawazu, Kawaguchiko, Tokyo, Kyoto und Osaka. Die Quellen unten stützen die Fakten zu Flügen, Fähren, Zügen, Einreise und Preisen.',
+  quellenNote:'Die Reise folgt eurer Route vom 9.12.2026: Bangkok mit Chinesischem Neujahr, Süden mit Ao Nang, Koh Lanta und Koh Phi Phi, Nordvietnam mit Cao-Bang-Loop, Ninh Binh und Lan-Ha-Bucht, Japan mit Kawazu, Kawaguchiko, Tokyo, Kyoto und Osaka. Die Quellen unten stützen die Fakten zu Flügen, Fähren, Zügen, Einreise und Preisen.',
   dots:['th','vn','jp']}
 
 };
