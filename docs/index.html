@@ -224,7 +224,7 @@ svg.map{display:block;width:100%;height:auto;max-height:68vh}
 .bk .row{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:14px}
 .bk .row b{color:var(--ink);font-weight:600}
 .addr{overflow-wrap:anywhere}
-.apps{list-style:none;margin:0;padding:0;display:grid;gap:14px}.apps li{display:grid;gap:2px}.hotl h4{margin:12px 0 2px;font-size:15px}.hotl .lk{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.hotl{margin:8px 0 4px}.hotl summary{cursor:pointer;font-weight:600;padding:6px 0}.hotl ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}.hotl li{display:grid;gap:2px}.hotl .hp{font-family:var(--mono,monospace);font-size:13px}
+.apps{list-style:none;margin:0;padding:0;display:grid;gap:14px}.apps li{display:grid;gap:2px}.hotl h4{margin:12px 0 2px;font-size:15px}.hotl .lk{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.hotl{margin:8px 0 4px}.hotl summary{cursor:pointer;font-weight:600;padding:6px 0}.hotl ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}.hotl li{display:grid;gap:2px}.hotl .hp{font-family:var(--mono,monospace);font-size:13px}.hotl.top{border-left:3px solid var(--sc,#2a9d8f);padding-left:10px}
 
 /* Geld */
 .ring{position:relative;width:132px;height:132px;flex:none}
@@ -2333,6 +2333,45 @@ const HOTELS={
    {n:'Seoul DDJ STAY',p:106,r:9.3,a:'Jongno nahe Insadong und Bukchon',q:'Seoul DDJ STAY Jongno'}]}
 };
 /* Preisspanne pro Klasse und Station ergibt sich aus den Einträgen. Hinweis für Japan und Seoul: Klasse 1 beginnt dort bei ca. 35–70 € pro Nacht für zwei. */
+/* Zwei Vorschläge pro Station (Claude, Booking-Suche 17.12.2026, flexibler Tarif, kostenlos stornierbar). p = Preis pro Nacht für zwei in EUR, c = Anzahl Bewertungen, best = Empfehlung. */
+const HOTEL_TOP={
+ bkk:{tip:'In Bangkok sparen: sauberes Hotel direkt an der BTS reicht, ihr seid den ganzen Tag unterwegs. Für CNY am 6.2. ist Yaowarat mit der MRT erreichbar.',L:[
+  {n:'W22 by Burasari',p:52,r:8.8,c:2650,best:1,a:'Chinatown/Yaowarat, 3 Min. zur MRT Wat Mangkon. Perfekt für das Chinesische Neujahr am 6.2.',q:'W22 by Burasari Bangkok'},
+  {n:'ibis Styles Bangkok Silom',p:104,r:8.9,c:2922,a:'An der BTS Surasak, Dachpool, ruhiger als Sukhumvit.',q:'ibis Styles Bangkok Silom'}]},
+ krb:{tip:'In Ao Nang zentral wohnen: Longtail-Boote nach Railay starten am Strand.',L:[
+  {n:'Apasari Krabi',p:158,r:8.5,c:828,best:1,a:'Ruhig, aber 5 Min. zu Fuß zum Strand von Ao Nang, Pool mit Zugang direkt vom Zimmer.',q:'Apasari Krabi Ao Nang'},
+  {n:'COSI Ao Nang Krabi',p:148,r:8.2,c:1716,a:'Modern, mitten in Ao Nang, Dachpool.',q:'COSI Ao Nang Krabi'}]},
+ lan:{tip:'Euer Genuss-Stopp: eigene Villa statt Hotelzimmer. Klong Khong und Phra Ae haben die besten Sonnenuntergänge und viele Strandbars.',L:[
+  {n:'Villas Luana',p:165,r:9.3,c:20,best:1,a:'Moderne Villa mit eigenem Pool, nur für Erwachsene, 300 m zum Strand Klong Khong. Kostenlos stornierbar (Festpreis 141 €/Nacht). Noch wenige Bewertungen.',q:'Villas Luana Koh Lanta'},
+  {n:'Siri Lanta Resort',p:185,r:8.8,c:506,a:'Ruhiges Resort mit Pool, großes Deluxe-Zimmer (40 m²), Frühstück inklusive, kostenlos stornierbar bis 8.2. Kein eigenes Häuschen, aber sehr verlässlich bewertet.',q:'Siri Lanta Resort Koh Lanta'}]},
+ phi:{tip:'Auf Phi Phi nicht direkt im Partyviertel Tonsai schlafen, sonst ist es nachts laut.',L:[
+  {n:'Panmanee Hotel',p:129,r:8.9,c:1544,best:1,a:'Am ruhigeren Ende von Tonsai, nah am Pier, trotzdem zu Fuß zu allem.',q:'Panmanee Hotel Phi Phi'},
+  {n:'P.P. Casita',p:67,r:8.2,c:4383,a:'Günstige Bungalows mitten im Dorf, sehr viele Bewertungen.',q:'PP Casita Phi Phi'}]},
+ phu:{tip:'Nur 1 Nacht vor dem Flug: direkt am Strand Nai Yang, 10 Min. zum Flughafen. Stornierbar buchen.',L:[
+  {n:"L'esprit de Naiyang",p:109,r:8.4,c:1703,best:1,a:'Am Strand Nai Yang, kostenloser Flughafentransfer.',q:"L'esprit de Naiyang Phuket"},
+  {n:'Sea Pines & Liberg',p:95,r:9.2,c:269,a:'Kleiner, sehr gut bewertet, ebenfalls nahe Flughafen.',q:'Sea Pines Liberg Nai Yang'}]},
+ han:{tip:'Alle 3 Hanoi-Nächte (20.2., 24.2., 1.3.) im selben Hotel buchen und die großen Koffer während Cao Bang, Ninh Binh und Schiff dort lassen. Frühstück ist meist ohne Aufpreis dabei. Zimmer mit Fenster nehmen.',L:[
+  {n:'Hanoi E Central Luxury Hotel',p:77,r:9.6,c:3700,best:1,a:'Altstadt am Hoan-Kiem-See, ruhige Seitenstraße (Lo Su). Deluxe-Zimmer mit Fenster, Frühstück inklusive.',q:'Hanoi E Central Luxury Hotel'},
+  {n:'Scent Premium Hotel and Sky Bar',p:82,r:9.6,c:4400,a:'Altstadt, Hang Hanh, 5 Min. zum See, Skybar.',q:'Scent Premium Hotel Hanoi'}]},
+ nbh:{tip:'In Tam Coc wohnen: zu Fuß zum Bootsanleger und zu den Restaurants.',L:[
+  {n:'Tam Coc Serenity Hotel & Bungalow',p:67,r:9.0,c:2150,best:1,a:'Bungalows mit Pool und Blick auf die Karstberge, an der Tam-Coc-Straße.',q:'Tam Coc Serenity Hotel Bungalow Ninh Binh'},
+  {n:'The Sun Tam Coc Hotel',p:43,r:9.1,c:600,a:'Günstiger, mit Pool, ebenfalls zentral in Tam Coc.',q:'The Sun Tam Coc Hotel Ninh Binh'}]},
+ tyo:{tip:'Für 2.3. und 6.–9.3. dasselbe Hotel buchen und die Koffer dort lassen, nach Kawazu und Kawaguchiko nur mit Rucksack. Nähe Bahnhof Tokio: Narita Express, Odoriko und Shinkansen fahren dort ab. Auf Bettbreite achten (Double ab 140 cm, nicht Semi-double).',L:[
+  {n:'Hotel Intergate Tokyo Kyobashi',p:186,r:8.5,c:3800,best:1,a:'7 Min. zum Bahnhof Tokio, U-Bahn Kyobashi. Lounge mit kostenloser Happy Hour.',q:'Hotel Intergate Tokyo Kyobashi'},
+  {n:'Sotetsu Fresa Inn Nihombashi Kayabacho',p:130,r:8.3,c:2270,a:'U-Bahn Kayabacho (Hibiya/Tozai) direkt vor der Tür, 10 Min. zum Bahnhof Tokio.',q:'Sotetsu Fresa Inn Nihombashi Kayabacho'}]},
+ kaw:{tip:'Hier Frühstück dazu buchen, in Kawazu gibt es morgens kaum etwas.',L:[
+  {n:'Izu Imaihama Tokyu Hotel',p:163,r:8.8,c:0,best:1,a:'Am Strand Imaihama, eine Station vor Kawazu, Onsen mit Freiluftbad, kostenloser Shuttle.',q:'Izu Imaihama Tokyu Hotel'},
+  {n:'Zen no Yu',p:230,r:9.4,c:0,a:'Ryokan mit Onsen in Kawazu, Preis meist mit Abendessen und Frühstück.',q:'Zen no Yu ryokan Kawazu'}]},
+ kwg:{tip:'Ryokan mit Frühstück buchen, ohne Abendessen. Viele Lokale schließen um 20 Uhr, also früh essen gehen.',L:[
+  {n:'Kawaguchiko Lakeside Hotel',p:149,r:9.6,c:0,best:1,a:'Kleiner Ryokan am See mit Onsen, kostenloser Shuttle.',q:'Kawaguchiko Lakeside Hotel'},
+  {n:'Kasuitei Ooya',p:238,r:9.0,c:0,a:'Ryokan mit Onsen und Freiluftbad, Fuji-Blick über den See.',q:'Kasuitei Ooya Kawaguchiko'}]},
+ kyo:{tip:'Zuerst buchen: Kyoto ist im März am schnellsten ausgebucht.',L:[
+  {n:'Hotel Forza Kyoto Shijo Kawaramachi',p:109,r:9.1,c:3580,best:1,a:'Am Bahnhof Kawaramachi (Hankyu), zu Fuß nach Gion, Pontocho und Nishiki-Markt.',q:'Hotel Forza Kyoto Shijo Kawaramachi'},
+  {n:'Hotel Vista Premio Kyoto Nagomi-tei',p:67,r:9.0,c:2190,a:'8 Min. zur U-Bahn Karasuma-Oike/Shijo, bestes Preis-Leistungs-Verhältnis.',q:'Hotel Vista Premio Kyoto Nagomi tei'}]},
+ osa:{tip:'In Namba wohnen: der Nankai-Zug fährt direkt zum Flughafen KIX (Abflug 15.3. 19:00).',L:[
+  {n:'Dotonbori Hotel',p:108,r:8.8,c:3650,best:1,a:'5 Min. zum Bahnhof Namba, mitten im Ausgehviertel Dotonbori.',q:'Dotonbori Hotel Osaka'},
+  {n:'Fairfield by Marriott Osaka Namba',p:133,r:8.9,c:1820,a:'Ruhiger, 7 Min. zum Bahnhof Namba.',q:'Fairfield by Marriott Osaka Namba'}]}
+};
 /* Tripadvisor-Bewertungen (Stand 17.11.2026): Schlüssel Station|Hotelname, Wert [Bewertung von 5, Anzahl Bewertungen].
    Nur Häuser, bei denen der Name bei Tripadvisor eindeutig zum Hotel passt. Wo Tripadvisor ein anderes Haus lieferte oder keine Bewertung hat, steht kein Eintrag. */
 const HOTEL_TA={
@@ -3563,7 +3602,7 @@ function bkCard(b){
     rows=`<div class="row"><span><b>${fmtL(date)}</b>${b.time?' · '+esc(b.time):''}</span>${b.k==='leg'?`<span>${esc(b.t)}</span>`:''}${b.total?`<span><b>${eur2(num(b.total))}</b></span>`:''}${b.ref?`<span>Nr. ${esc(b.ref)}</span>`:''}</div>`;
   }
   if(b.note)rows+=`<p class="note">${esc(b.note)}</p>`;
-  if(b.k==='stay'&&!b.name&&typeof HOTELS!=='undefined'&&HOTELS[b.stop])rows+=hotelIdeas(b);
+  if(b.k==='stay'&&!b.name&&typeof HOTELS!=='undefined'&&(HOTELS[b.stop]||(typeof HOTEL_TOP!=='undefined'&&HOTEL_TOP[b.stop])))rows+=hotelIdeas(b);
   const set=b.k==='stay'?!!b.name:!!b.booked;
   const nav=b.k==='stay'&&b.name?`<a href="${mapsQ(b.name+' '+(b.addr||STOPS[b.stop].q))}" target="_blank" rel="noopener">Route ↗</a>`:'';
   return `<article class="bk" style="--sc:var(--${st})"><i></i><div class="in"><div class="cnt"><span class="tag ${set?'ok':''}">${set?(b.k==='stay'?'✓ eingetragen':'✓ gebucht'):'offen'}</span></div><h3>${esc(t)}</h3>${rows}<div class="links"><button data-editbk="${b.id}">${set?'Bearbeiten':b.k==='stay'?'Eintragen':'Buchung eintragen'}</button>${nav}${b.custom?`<button data-delbk="${b.id}">Löschen</button>`:''}</div></div></article>`;
@@ -3671,9 +3710,13 @@ function hotelScore(stop,x){
   const ta=tOk?'Tripadvisor '+String(t[0]).replace('.',',')+'/5 ('+t[1].toLocaleString('de-DE')+' Bewertungen)':'';
   return [bk,ta].filter(Boolean).join(' · ')||'noch keine Bewertung';
 }
+function hotelTop(b){
+  const T=HOTEL_TOP[b.stop];
+  return `<div class="hotl top"><h4>Unsere 2 Vorschläge</h4>${T.tip?`<p class="note">${esc(T.tip)}</p>`:''}<ul>`+T.L.map(x=>`<li><b>${x.best?'★ ':''}${esc(x.n)}</b><span class="hp">ca. ${x.p} € pro Nacht für zwei · Booking ${String(x.r).replace('.',',')}/10${x.c?' ('+x.c.toLocaleString('de-DE')+' Bewertungen)':''}${x.best?' · Empfehlung':''}</span><span class="note">${esc(x.a)}</span><span class="lk"><a href="${bookingU(x,b)}" target="_blank" rel="noopener">Booking ↗</a><a href="${gHotelsU(x)}" target="_blank" rel="noopener">Preise vergleichen ↗</a><a href="${mapsQ(x.q)}" target="_blank" rel="noopener">Karte ↗</a></span></li>`).join('')+'</ul><p class="note">Booking-Suche vom 17.12.2026, flexibler Tarif (kostenlos stornierbar), ohne Abendessen.</p></div>';
+}
 function hotelIdeas(b){
-  const H=HOTELS[b.stop],st=STOPS[b.stop].st;
-  let h=`<details class="hotl"><summary>Ideen für Unterkünfte in 3 Klassen</summary><p class="note">Preis pro Nacht für zwei im Doppelzimmer, gesucht für ${esc(H.ab)}. Richtwerte, vor der Buchung prüfen. Bewertungen von Booking (Skala bis 10) und Tripadvisor (Skala bis 5, Stand 17.11.2026). Die Links öffnen Booking (mit euren Reisedaten), den Preisvergleich von Google und die Karte.</p>`;
+  const H=HOTELS[b.stop],st=STOPS[b.stop].st,top=typeof HOTEL_TOP!=='undefined'&&HOTEL_TOP[b.stop];
+  let h=(top?hotelTop(b):'')+`<details class="hotl"><summary>${top?'Weitere Ideen in 3 Klassen':'Ideen für Unterkünfte in 3 Klassen'}</summary><p class="note">Preis pro Nacht für zwei im Doppelzimmer, gesucht für ${esc(H.ab)}. Richtwerte, vor der Buchung prüfen. Bewertungen von Booking (Skala bis 10) und Tripadvisor (Skala bis 5, Stand 17.11.2026). Die Links öffnen Booking (mit euren Reisedaten), den Preisvergleich von Google und die Karte.</p>`;
   if(st==='jp'||st==='ko')h+='<p class="note">In Japan und Seoul beginnt Klasse 1 bei ca. 35–70 € pro Nacht für zwei. Noch günstiger sind Hostel-Privatzimmer und Kapselhotels (oft ab ca. 25–35 € pro Person, nicht geprüft).</p>';
   HOTEL_CLASSES.forEach(c=>{
     const L=H[c[0]]||[];if(!L.length)return;
