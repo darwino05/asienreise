@@ -1896,7 +1896,7 @@ const B_ROUTE_META=[null,
  ['bus','Zug oder Bus ca. 2–2,5 Std.'],
  ['bus','Transfer zum Hafen, ca. 3 Std.'],
  ['bus','Rückfahrt nach Hanoi ca. 2,5–3,5 Std.'],
- ['flug','2.3. ab 09:35 über Hongkong, an Narita 19:05'],
+ ['flug','2.3. ab 08:15 über Guangzhou, an Haneda 20:00'],
  ['zug','Odoriko ab Tokyo ca. 2 h 30 (optionaler Tagesausflug)'],
  ['zug','Odoriko zurück nach Tokyo, ca. 2 h 30'],
  ['zug','Fuji Excursion ab Shinjuku, ca. 1 h 50'],
@@ -1917,7 +1917,7 @@ const B_DAYS=[
  ['→ Koh Lanta','lan','Boot Ao Nang–Koh Lanta (Abfahrt ca. 10:30, ca. 1,5–2,5 Std.); Strand, Sonnenuntergang'],
  ['Koh Lanta','lan','Mu-Ko-Lanta-Nationalpark mit Leuchtturm, nachmittags Lanta Old Town'],
  ['Koh Lanta','lan','Schnorcheltour nach Koh Rok'],
- ['Koh Lanta','lan','Freier Tag: Strand, Massage, Sonnenuntergang an der Westküste'],
+ ['Koh Lanta','lan','Hotelwechsel: vormittags mit dem Tuk-Tuk vom Cat Bungalow zur Villa (ca. 500 m), Check-in am Nachmittag, dann Privatpool, Strand und Sonnenuntergang'],
  ['Koh Lanta','lan','Freier Tag: Roller über die Insel oder Tauchtag'],
  ['Koh Lanta','lan','Freier Tag am Strand, abends Seafood'],
  ['→ Koh Phi Phi','phi','Fähre nach Phi Phi (Vorschlag 12:30, ca. 30–60 Min.); Viewpoint zum Sonnenuntergang, abends Ton Sai'],
@@ -1934,7 +1934,7 @@ const B_DAYS=[
  ['Ninh Binh','nbh','Ruhiger Tag: Bai-Dinh-Pagode oder Fahrrad, Mua-Höhle zum Sonnenuntergang'],
  ['→ Lan-Ha-Bucht','hlb','Transfer zum Hafen (ca. 3 Std.); Schiff, Kajak und Sonnenuntergang, Nacht an Bord'],
  ['Lan-Ha-Bucht → Hanoi','han','Sonnenaufgang an Deck, gegen Mittag zurück am Hafen, Rückfahrt nach Hanoi; Hoan-Kiem-See, Streetfood-Tour, Egg Coffee'],
- ['→ Tokyo','tyo','Tagflug HK Express 09:35 ab Hanoi, Ankunft Narita 19:05, Zug ins Zentrum (ca. 1 Std.), Einchecken'],
+ ['→ Tokyo','tyo','Früh los (ca. 5 Uhr Taxi zum Flughafen): China Southern 08:15 ab Hanoi über Guangzhou, Ankunft Haneda 20:00, mit Monorail oder Keikyu ins Zentrum (ca. 30–40 Min.), Einchecken'],
  ['Kawazu (optional)','kaw','Optionaler Tagesausflug: morgens mit dem Odoriko nach Kawazu (ca. 2,5 Std.), Kirschblüte am Fluss, abends zurück nach Tokyo. Ende Februar nach dem Blütenstand entscheiden, sonst Kamakura oder ein ruhiger Tag in Tokyo'],
  ['Tokyo','tyo','Heattech und warme Jacke bei Uniqlo; Asakusa mit Senso-ji und Asakusa-Schrein, Sumida-Fluss, Pflaumenblüte im Yushima Tenjin; nachmittags teamLab Planets'],
  ['Tokyo','tyo','Meiji-Schrein, Harajuku, Shibuya Crossing, Shibuya Sky zum Sonnenuntergang'],
@@ -1953,7 +1953,8 @@ const B_DAYS=[
 const B_SEED=[
  {id:'s1',k:'stay',stop:'bkk',a:1,b:4,t:'Bangkok'},
  {id:'s2',k:'stay',stop:'krb',a:5,b:7,t:'Ao Nang'},
- {id:'s3',k:'stay',stop:'lan',a:8,b:13,t:'Koh Lanta'},
+ {id:'s3',k:'stay',stop:'lan',a:8,b:10,t:'Koh Lanta, Teil 1: günstiges Hotel'},
+ {id:'s18',k:'stay',stop:'lan',a:11,b:13,t:'Koh Lanta, Teil 2: Villa mit Privatpool'},
  {id:'s4',k:'stay',stop:'phi',a:14,b:16,t:'Koh Phi Phi'},
  {id:'s5',k:'stay',stop:'phu',a:17,b:17,t:'Nai Yang (Phuket)'},
  {id:'s6',k:'stay',stop:'han',a:18,b:18,t:'Hanoi (Ankunft)'},
@@ -1977,7 +1978,7 @@ const B_SEED=[
  {id:'l16',k:'leg',ty:'bus',a:23,from:'Hanoi',to:'Ninh Binh',t:'Zug oder Limousinenbus, ca. 2–2,5 Std. Plant Annika'},
  {id:'l8',k:'leg',ty:'bus',a:26,from:'Ninh Binh',to:'Lan-Ha-Bucht',t:'Transfer zum Hafen, ca. 3 Std. Mit dem Schiffsanbieter klären, ob die Abholung in Ninh Binh oder in Hanoi ist'},
  {id:'l9',k:'leg',ty:'bus',a:27,from:'Lan-Ha-Bucht',to:'Hanoi',t:'Rücktransfer, ca. 2,5–3,5 Std. Meist im Schiffspreis'},
- {id:'l10',k:'leg',ty:'flug',a:28,from:'Hanoi',to:'Tokyo',t:'HK Express UO541 + UO650, 09:35 → Narita 19:05, Umstieg Hongkong (1 h 25). Ca. 214 € p. P. + Koffer (Stand 27.12.2026). Mit Koffern besser: China Southern CZ372 + CZ3085, 08:15 → Haneda 20:00 über Guangzhou, ca. 219 € p. P. inkl. je 2 Koffern. Am schnellsten: Vietjet direkt 08:20 → 15:25, ca. 299 € p. P. + Koffer'},
+ {id:'l10',k:'leg',ty:'flug',a:28,from:'Hanoi',to:'Tokyo',t:'China Southern CZ372 + CZ3085, 08:15 → Haneda 20:00, Umstieg Guangzhou (ca. 4 Std.). Ca. 220 € p. P. inkl. je 2 Koffern (Stand 28.12.2026). Schneller: Vietjet direkt 08:20 → 15:25, ca. 299 € p. P. + Koffer. Ohne Koffer: HK Express über Hongkong ca. 214 € p. P.'},
  {id:'l11',k:'leg',ty:'zug',a:29,from:'Tokyo',to:'Kawazu und zurück',t:'Optional, erst Ende Februar nach dem Blütenstand entscheiden. Odoriko-Direktzug, je ca. 2,5 Std., hin und zurück ca. 75–80 € p. P. Auf Eki-net buchen, ab 3.2. möglich'},
  {id:'l18',k:'leg',ty:'zug',a:33,from:'Tokyo (Shinjuku)',to:'Kawaguchiko',t:'Fuji Excursion ab Shinjuku, ca. 1 h 50, 4.200 ¥ (ca. 24 €) p. P. Auf Eki-net ab 7.2., 10 Uhr japanischer Zeit (3 Uhr bei uns, 9 Uhr in Thailand). Sonntag, daher früh buchen. Ersatz: Highway-Bus ab Shinjuku, ca. 2 Std.'},
  {id:'l19',k:'leg',ty:'bus',a:35,from:'Kawaguchiko',to:'Mishima',t:'Mishima-Kawaguchiko Liner, ca. 1,5 Std., 2.700 ¥, online 2.500 ¥ (ca. 14 €) p. P. Vorschlag 9:55, an 11:25. Platz ab 9.2. auf bus.fujikyu.co.jp reservieren'},
@@ -1994,7 +1995,7 @@ const B_SEED=[
  {id:'a9',k:'act',a:37,t:'Teezeremonie Kyoto (optional)',stop:'kyo'}
 ];
 const B_FRIST=[
- {d:'2026-12-20',t:'Die drei Kurzflüge buchen',s:'Sie fixieren die Daten: Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2., 15:30 über Bangkok) und Hanoi–Tokyo (2.3., HK Express 09:35 mit U-Connect). Rund um den 6.2. ist es teurer.'},
+ {d:'2026-12-20',t:'Die drei Kurzflüge buchen',s:'Sie fixieren die Daten: Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2., 15:30 über Bangkok) und Hanoi–Tokyo (2.3., China Southern 08:15 über Guangzhou). Rund um den 6.2. ist es teurer.'},
  {d:'2026-12-30',t:'Japan-Unterkünfte buchen, Kyoto zuerst',s:'Kostenlos stornierbar. Kyoto 9.–12.3. wird am schnellsten voll, danach Kawaguchiko 7.–9.3. (Ryokan mit Fuji-Blick), Tokyo 2.–7.3. und Osaka 12.–15.3.'},
  {d:'2026-12-31',t:'Unterkünfte Thailand buchen',s:'Vor allem rund um das Chinesische Neujahr (5.–14.2.): Bangkok, Ao Nang, Koh Lanta. Kostenlos stornierbar wählen.'},
  {d:'2027-01-05',t:'Vietnam: Cao-Bang-Tour und Schiff buchen (Annika)',s:'Cao-Bang-Loop mit Easy Rider, Abholung am 21.2. nachmittags in Hanoi, zurück am 24.2. spätabends. Schiff in der Lan-Ha-Bucht am 28.2., klären, ob die Abholung in Ninh Binh möglich ist. Kostenlos stornierbar buchen.'},
@@ -2010,15 +2011,15 @@ const B_FRIST=[
  {d:'2027-02-24',t:'Kawazu: ja oder nein?',s:'Blütenstand ansehen. Lohnt es sich, den Odoriko für Mi 3.3. auf Eki-net buchen. Sonst Kamakura oder ein ruhiger Tag in Tokyo.'},
  {d:'2027-02-25',t:'Japan: Visit Japan Web',s:'Optional, beschleunigt die Einreise. Vor dem Flug nach Tokyo (2.3.).'}
 ];
-const B_BOOK=['Langstreckenflüge Zürich → Bangkok (Di 2.2.) und Osaka → Zürich (Mo 15.3.). Erledigt über Gotogate','Die drei Kurzflüge: Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2.), Hanoi–Tokyo (2.3., Tagflug mit U-Connect)','Japan-Unterkünfte kostenlos stornierbar, Kyoto zuerst, dann Kawaguchiko-Ryokan mit Fuji-Blick','Thailand-Unterkünfte, vor allem rund ums Neujahr (5.–14.2.)','Vietnam: Cao-Bang-Loop (Easy Rider) und Schiff in der Lan-Ha-Bucht (Annika)','Reiseversicherung über durchblicker.at (Kranken, Reiseschutz, Storno, Motorrad-Mitfahrer)','Vietnam-E-Visum, Thailand TDAC (72 h vorher), Visit Japan Web','Fähren Ao Nang–Lanta, Lanta–Phi Phi und Phi Phi–Phuket','Züge und Bus Japan: Fuji Excursion (7.3.), Fuji-Bus nach Mishima und Shinkansen (9.3.), Odoriko nur wenn ihr nach Kawazu fahrt','teamLab Planets und Shibuya Sky vorab buchen'];
+const B_BOOK=['Langstreckenflüge Zürich → Bangkok (Di 2.2.) und Osaka → Zürich (Mo 15.3.). Erledigt über Gotogate','Die drei Kurzflüge: Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2.), Hanoi–Tokyo (2.3., China Southern über Guangzhou)','Japan-Unterkünfte kostenlos stornierbar, Kyoto zuerst, dann Kawaguchiko-Ryokan mit Fuji-Blick','Thailand-Unterkünfte, vor allem rund ums Neujahr (5.–14.2.)','Vietnam: Cao-Bang-Loop (Easy Rider) und Schiff in der Lan-Ha-Bucht (Annika)','Reiseversicherung über durchblicker.at (Kranken, Reiseschutz, Storno, Motorrad-Mitfahrer)','Vietnam-E-Visum, Thailand TDAC (72 h vorher), Visit Japan Web','Fähren Ao Nang–Lanta, Lanta–Phi Phi und Phi Phi–Phuket','Züge und Bus Japan: Fuji Excursion (7.3.), Fuji-Bus nach Mishima und Shinkansen (9.3.), Odoriko nur wenn ihr nach Kawazu fahrt','teamLab Planets und Shibuya Sky vorab buchen'];
 const B_ENTRY=[
  {st:'th',n:'Thailand',r:'Visumfrei, seit 15.9.2026 nur noch bis 30 Tage (vorher 60). Digitale Einreisekarte TDAC ist Pflicht.',w:'TDAC innerhalb von 72 h vor Ankunft'},
  {st:'vn',n:'Vietnam',r:'E-Visum nötig (25 USD, ca. 3 Werktage). Österreich steht nicht auf der Liste der Länder mit 45 Tagen visumfrei.',w:'Mindestens 2–3 Wochen vorher auf evisa.gov.vn'},
  {st:'jp',n:'Japan',r:'Visumfrei bis 90 Tage. Visit Japan Web ist optional und beschleunigt die Einreise. Die geplante Einreise-Genehmigung JESTA kommt frühestens 2028.',w:'Vor dem Flug nach Tokyo'}
 ];
-const B_RECO=['Die Route vom 9.12.2026: Thailand 17 Nächte, Nordvietnam 10 Nächte, Japan 13 Nächte, zusammen 40 Nächte. Südostasien zuerst, Japan zuletzt, weil die frühe Blüte (Kawazu, Pflaumen) Ende Februar und Anfang März zu sehen ist.','Nur einmal in den Süden fliegen (Bangkok–Krabi), danach Boote entlang der Inselkette. Koh Lanta bekommt sechs Nächte als ruhige Mitte der Reise. Die Aufteilung im Süden ist ein Vorschlag.','Drei Kurzflüge: Bangkok–Krabi, Phuket–Hanoi und Hanoi–Tokyo (2.3. am Tag mit Umstieg in Hongkong). Dazwischen Fähre, Bus, Zug und Shinkansen.','Vietnam ganz ohne Extraflug: Hanoi, Cao-Bang-Loop als Beifahrer mit Easy Rider (ruhiger als Ha Giang, mit dem Ban-Gioc-Wasserfall), drei Nächte Ninh Binh mit Reisfeldern und eine Nacht auf dem Schiff in der Lan-Ha-Bucht. Den Teil plant Annika.','Kawaguchiko statt Hakone: Der Fuji ist im Winter an 82–100 % der Vormittage zu sehen (Hakone 68–90 %), näher am Berg und mit Blick über den See. Ryokan mit Onsen und Fuji-Blick, Chureito-Pagode am Morgen.','In Japan nie doppelt fahren: Tokyo fünf Nächte am Stück, dann Kawaguchiko und vom Fuji mit Bus und Shinkansen über Mishima direkt nach Kyoto. So wechselt ihr das Hotel nur dreimal.','Kawazu ist nur noch ein optionaler Tagesausflug am 3.3., eher am Ende der Blüte (volle Blüte meist 12.–28.2., Fest bis 7.3.). Entscheiden Ende Februar, Alternative Kamakura.','Alles kostenlos stornierbar buchen, solange die Route nicht ganz fix ist. Das kostet im Median ca. 9 % mehr, für die ganze Reise ca. 200–280 €, in Thailand oft gar nichts.','Reihenfolge: 1. die drei Kurzflüge, 2. Japan-Unterkünfte (Kyoto zuerst), 3. Thailand-Unterkünfte rund ums Neujahr, 4. Vietnam-Touren, 5. Versicherung, 6. E-Visum, TDAC und Visit Japan Web.','Fushimi Inari und Nishiki-Markt vor 9 Uhr besuchen, danach wird es sehr voll.','Golden Gai in Tokyo am besten ab etwa 20 Uhr. Viele Bars haben eine kleine Sitzgebühr und nur wenige Plätze.'];
+const B_RECO=['Die Route vom 9.12.2026: Thailand 17 Nächte, Nordvietnam 10 Nächte, Japan 13 Nächte, zusammen 40 Nächte. Südostasien zuerst, Japan zuletzt, weil die frühe Blüte (Kawazu, Pflaumen) Ende Februar und Anfang März zu sehen ist.','Nur einmal in den Süden fliegen (Bangkok–Krabi), danach Boote entlang der Inselkette. Koh Lanta bekommt sechs Nächte als ruhige Mitte der Reise: erst drei im günstigen Hotel, dann drei in der Villa mit Privatpool gleich daneben. Die Aufteilung im Süden ist ein Vorschlag.','Drei Kurzflüge: Bangkok–Krabi, Phuket–Hanoi und Hanoi–Tokyo (2.3. am Tag mit Umstieg in Guangzhou). Dazwischen Fähre, Bus, Zug und Shinkansen.','Vietnam ganz ohne Extraflug: Hanoi, Cao-Bang-Loop als Beifahrer mit Easy Rider (ruhiger als Ha Giang, mit dem Ban-Gioc-Wasserfall), drei Nächte Ninh Binh mit Reisfeldern und eine Nacht auf dem Schiff in der Lan-Ha-Bucht. Den Teil plant Annika.','Kawaguchiko statt Hakone: Der Fuji ist im Winter an 82–100 % der Vormittage zu sehen (Hakone 68–90 %), näher am Berg und mit Blick über den See. Ryokan mit Onsen und Fuji-Blick, Chureito-Pagode am Morgen.','In Japan nie doppelt fahren: Tokyo fünf Nächte am Stück, dann Kawaguchiko und vom Fuji mit Bus und Shinkansen über Mishima direkt nach Kyoto. So wechselt ihr das Hotel nur dreimal.','Kawazu ist nur noch ein optionaler Tagesausflug am 3.3., eher am Ende der Blüte (volle Blüte meist 12.–28.2., Fest bis 7.3.). Entscheiden Ende Februar, Alternative Kamakura.','Alles kostenlos stornierbar buchen, solange die Route nicht ganz fix ist. Das kostet im Median ca. 9 % mehr, für die ganze Reise ca. 200–280 €, in Thailand oft gar nichts.','Reihenfolge: 1. die drei Kurzflüge, 2. Japan-Unterkünfte (Kyoto zuerst), 3. Thailand-Unterkünfte rund ums Neujahr, 4. Vietnam-Touren, 5. Versicherung, 6. E-Visum, TDAC und Visit Japan Web.','Fushimi Inari und Nishiki-Markt vor 9 Uhr besuchen, danach wird es sehr voll.','Golden Gai in Tokyo am besten ab etwa 20 Uhr. Viele Bars haben eine kleine Sitzgebühr und nur wenige Plätze.'];
 const B_BKT=[['lang','Langstreckenflug'],['inner','Flüge, Züge & Fähren Asien'],['th','Thailand'],['vn','Vietnam'],['jp','Japan'],['misc','Versicherung, Visa, eSIM']];
-const B_BUCKETS={lang:2125,inner:1780,th:3290,vn:1610,jp:2840,misc:440}; /* für 2, Empfehlung aus dem Preischeck 27.12.2026, Summe ca. 12.100 € */
+const B_BUCKETS={lang:2125,inner:1550,th:2560,vn:1440,jp:2680,misc:440}; /* für 2, Sparplan vom 28.12.2026, Summe ca. 10.800 € */
 const B_DAYACTS=[
  [],
  ['bkk-yaowarat'],
@@ -2068,7 +2069,7 @@ const B_BOARD=[
  {a:0,from:'ZRH',fn:'Zürich',to:'BKK',tn:'Bangkok',no:'Thai TG973',dep:'20:00',arr:'12:35 (+1 Tag)',via:'Nonstop',booked:1,pr:'Gotogate',tip:['TDAC innerhalb von 72 Stunden vor der Ankunft ausfüllen.','Powerbank gehört ins Handgepäck.','Vom Flughafen mit dem Airport Rail Link in die Stadt.']},
  {a:5,from:'BKK',fn:'Bangkok',to:'KBV',tn:'Krabi',no:'Thai Vietjet VZ2342',dep:'16:55',arr:'18:25',via:'Nonstop',pr:'ca. 74 €',tip:['Abflug in Suvarnabhumi (BKK), nicht in Don Mueang.','Gepäck vorher dazubuchen.','Von Krabi ca. 45 Minuten nach Ao Nang.']},
  {a:18,from:'HKT',fn:'Phuket',to:'HAN',tn:'Hanoi',no:'Thai AirAsia FD3026 und FD644',dep:'15:30',arr:'20:15',via:'Umstieg in Bangkok (Don Mueang)',pr:'ca. 165 €',tip:['Vietnam-E-Visum ausgedruckt oder am Handy dabeihaben.','Als eine Buchung nehmen, nicht zwei einzelne Tickets.','Gepäck vorher dazubuchen.']},
- {a:28,from:'HAN',fn:'Hanoi',to:'NRT',tn:'Tokyo',no:'HK Express UO541 und UO650',dep:'09:35',arr:'19:05',via:'Umstieg in Hongkong',pr:'ca. 214 €',tip:['Mit U-Connect buchen. Ohne diesen Zusatz sind 1 h 25 Umstieg zu knapp.','Visit Japan Web vorher ausfüllen.','Früh zum Flughafen Noi Bai fahren.']},
+ {a:28,from:'HAN',fn:'Hanoi',to:'HND',tn:'Tokyo',no:'China Southern CZ372 und CZ3085',dep:'08:15',arr:'20:00',via:'Umstieg in Guangzhou (ca. 4 Std.)',pr:'ca. 220 €',tip:['Je 2 Koffer sind laut Suche inklusive, vor dem Bezahlen prüfen.','Als eine Buchung nehmen und die Koffer in Hanoi bis Tokyo durchchecken lassen.','Visit Japan Web vorher ausfüllen.','Gegen 5 Uhr zum Flughafen Noi Bai fahren.']},
  {a:41,from:'KIX',fn:'Osaka',to:'ZRH',tn:'Zürich',no:'Shanghai Airlines FM822 und China Eastern MU255',dep:'19:00',arr:'06:55 (+1 Tag)',via:'Umstieg in Shanghai',booked:1,pr:'Gotogate',tip:['Ankunft in Zürich am 16.3. in der Früh.','Gepäck bis zum Nachmittag im Hotel lagern.','Tax-free-Einkäufe vor dem Check-in am Zoll zeigen.']}
 ];
 const B_COSTX={
@@ -2076,7 +2077,7 @@ const B_COSTX={
   {leg:'Zürich → Bangkok',how:'Nonstop mit Thai TG973, 20:00 ab Zürich, 12:35 an Bangkok (+1 Tag)',when:'2.2.',price:'gebucht (Gotogate, zusammen mit dem Rückflug)',tip:'Erledigt.'},
   {leg:'Bangkok → Krabi',how:'Nonstop mit Thai Vietjet VZ2342, 16:55–18:25 ab Suvarnabhumi',when:'7.2.',price:'ca. 74 € (Stand 27.12.2026)',tip:'Günstiger ab Don Mueang (DMK): Thai Lion SL812 um 17:20 für ca. 53 € oder Nok Air DD546 um 16:45 für ca. 59 €. Gepäck überall extra.'},
   {leg:'Phuket → Hanoi',how:'Thai AirAsia FD3026 + FD644, 15:30–20:15 mit Umstieg in Don Mueang',when:'20.2.',price:'ca. 165 € (Stand 27.12.2026)',tip:'Als eine Buchung nehmen, es gibt keinen Direktflug. Mit Koffer und kürzerem Umstieg: Thai Airways 11:50–16:05, ca. 234 € inkl. je 1 Koffer (Umstieg nur 55 Min.), entspannter 13:40–19:20.'},
-  {leg:'Hanoi → Tokyo',how:'HK Express UO541 + UO650, 09:35–19:05 (Narita) mit 1 h 25 Umstieg in Hongkong',when:'2.3. (am Tag)',price:'ca. 214 € ohne Koffer (Stand 27.12.2026)',tip:'Mit Koffern ist China Southern besser: CZ372 + CZ3085 über Guangzhou, 08:15–20:00 Haneda, ca. 219 € inkl. je 2 Koffern. Nonstop mit Vietjet (08:20–15:25) ca. 299 € ohne Koffer, spart rund 4,5 Std. HK Express nur mit U-Connect buchen.'},
+  {leg:'Hanoi → Tokyo',how:'China Southern CZ372 + CZ3085, 08:15–20:00 (Haneda) mit ca. 4 Std. Umstieg in Guangzhou',when:'2.3. (am Tag)',price:'ca. 220 € inkl. je 2 Koffern (Stand 28.12.2026)',tip:'Spart zu zweit ca. 235 € gegenüber dem Direktflug mit Koffern. Nonstop mit Vietjet (08:20–15:25) ca. 299 € ohne Koffer, spart rund 4,5 Std. HK Express über Hongkong ca. 214 € ohne Koffer, nur mit U-Connect.'},
   {leg:'Osaka → Zürich',how:'Shanghai Airlines FM822 + China Eastern MU255, 19:00 ab KIX, 06:55 an Zürich (+1 Tag), Umstieg in Shanghai Pudong (5 h 10)',when:'15.3. (Montag)',price:'gebucht (Gotogate)',tip:'Ankunft am 16.3., ca. 19 h 55 gesamt.'}
  ],
  other:[
@@ -2092,8 +2093,8 @@ const B_COSTX={
  ],
  cats:[
   {n:'Langstreckenflug (gebucht)',lo:1063,mid:1063,hi:1063,spar:'Gebucht über Gotogate.',mehr:'Miles & More (Star Alliance) nachtragen lassen.'},
-  {n:'3 Flüge in Asien inkl. Koffer',lo:485,mid:655,hi:690,spar:'Thai Lion nach Krabi, China Southern mit Koffern nach Tokyo.',mehr:'Direktflug Hanoi–Tokyo und Thai Airways ab Phuket.'},
-  {n:'Unterkunft (40 Nächte)',lo:1180,mid:2015,hi:2285,spar:'Überall die günstige Wahl, auf Koh Lanta ein einfaches Hotel statt der Villa.',mehr:'Privatpool auf Koh Lanta, Fuji-Blick in Kawaguchiko, größere Zimmer in Tokyo.'},
+  {n:'3 Flüge in Asien inkl. Koffer',lo:485,mid:540,hi:690,spar:'Thai Lion nach Krabi. China Southern nach Tokyo ist schon eingerechnet.',mehr:'Direktflug Hanoi–Tokyo und Thai Airways ab Phuket.'},
+  {n:'Unterkunft (40 Nächte)',lo:1180,mid:1490,hi:2285,spar:'Auf Koh Lanta alle 6 Nächte im günstigen Hotel statt 3 in der Villa.',mehr:'Privatpool auf Koh Lanta für alle 6 Nächte, Fuji-Blick in Kawaguchiko, größere Zimmer in Tokyo.'},
   {n:'Essen und Trinken',lo:650,mid:825,hi:1000,spar:'Streetfood, Konbini-Frühstück, Mittagsmenüs in Japan.',mehr:'Restaurants, Izakaya, Golden-Gai-Abende, Ryokan-Dinner.'},
   {n:'Aktivitäten und Eintritte',lo:615,mid:710,hi:845,spar:'Tempel, Märkte und Strände statt Touren.',mehr:'Maya-Bay-Boot, Koh Rok, Cao-Bang-Loop, Schiff in der Lan-Ha-Bucht, teamLab, Kochkurs.'},
   {n:'Fähren, Züge, Busse und Nahverkehr',lo:415,mid:555,hi:585,spar:'Fähre statt Speedboat, Metro, Bus und Songthaew.',mehr:'Taxi und Grab, Mietroller auf Lanta.'},
@@ -2456,24 +2457,26 @@ const HOTELS={
 /* Preisspanne pro Klasse und Station ergibt sich aus den Einträgen. Hinweis für Japan und Seoul: Klasse 1 beginnt dort bei ca. 35–70 € pro Nacht für zwei. */
 /* Zwei Vorschläge pro Station (Claude, Booking-Suche 17.12.2026, flexibler Tarif, kostenlos stornierbar). p = Preis pro Nacht für zwei in EUR, c = Anzahl Bewertungen, best = Empfehlung. */
 const HOTEL_TOP={
- bkk:{alt:'Oldthaiheng in Chinatown, Deluxe ca. 76 € pro Nacht. Sehr günstig: La Locanda ab ca. 30 € mit externem Bad.',tip:'Je Stopp eine günstige Wahl und ein Upgrade, das sich wirklich lohnt. Bangkok: beide in Chinatown, ideal für CNY am 6.2. (Yaowarat zu Fuß) und nah an Wat Pho, Grand Palace und Wat Arun. MRT Wat Mangkon für Lumphini, Jim Thompson und Chatuchak.',L:[
-  {n:'W22 by Burasari',p:0,war:52,r:8.8,c:2650,best:1,a:'Günstig: Chinatown, 3 Min. zur MRT Wat Mangkon. Sauber, klein, ohne Pool. Reicht, ihr seid den ganzen Tag unterwegs.',q:'W22 by Burasari Bangkok'},
-  {n:'ASAI Bangkok Chinatown',p:109,r:8.9,c:3198,a:'Upgrade: gleiche Top-Lage an der MRT Wat Mangkon, deutlich größere, stylische Zimmer und Dachbar. Lohnt sich, wenn ihr die ersten Nächte nach dem Langstreckenflug schöner wohnen wollt.',q:'ASAI Bangkok Chinatown'}]},
- krb:{alt:'Aonang Lodge ca. 105 € pro Nacht (Booking 9,3, Pool, war das letzte Zimmer). Günstig: Sabai Hotel ca. 43 €.',tip:'Ao Nang zentral: Longtail-Boote nach Railay/Phra Nang und die Hong-Islands-Tour starten am Strand, Monkey Trail beginnt am Südende.',L:[
-  {n:'Aonang Inn',p:0,war:59,r:9.1,c:477,a:'Günstig: mitten in Ao Nang, wenige Minuten zum Strand und den Booten, sehr gut bewertet. Kein Pool.',q:'Aonang Inn Krabi'},
-  {n:'Apasari Krabi',p:0,war:157,r:8.5,c:828,best:1,a:'Upgrade: Zimmer mit direktem Poolzugang, ruhig, trotzdem 5 Min. zum Strand. Lohnt sich in der Mittagshitze zwischen den Bootstouren.',q:'Apasari Krabi Ao Nang'}]},
- lan:{alt:'Günstiger als Thai House: Lanta Siri ca. 53 € oder Baan Sri Lanta Sand ca. 43 € pro Nacht (Booking 9,0, gratis Storno nur bis 29.12.).',tip:'Euer Genuss-Stopp, 6 Nächte. Westküste (Phra Ae/Klong Khong): Strandbars, Sonnenuntergang, Tauchschulen und Koh-Rok-Boote holen dort ab. Nationalpark und Old Town je ca. 25 Min. mit Roller oder Tuk-Tuk.',L:[
-  {n:'Thai House Beach Resort',p:184,r:9.1,c:386,a:'Nicht mehr günstig (vorher 69 €): Bungalows direkt am Long Beach (Phra Ae), sehr gut bewertet, kostenlos stornierbar. Kein Privatpool.',q:'Thai House Beach Resort Koh Lanta'},
-  {n:'Villas Luana',p:165,r:9.3,c:20,best:1,a:'Upgrade, unser Tipp: eigene moderne Villa mit Privatpool, nur Erwachsene, 300 m zum Strand Klong Khong. Genau der eine Genuss-Stopp, den ihr wolltet. Noch wenige Bewertungen.',q:'Villas Luana Koh Lanta'}]},
+ bkk:{alt:'ASAI Bangkok Chinatown, ca. 109 € pro Nacht: schöner und direkt an der MRT, aber dreimal so teuer.',tip:'Chinatown: ideal für CNY am 6.2. (Yaowarat zu Fuß) und nah an Wat Pho, Grand Palace und Wat Arun.',L:[
+  {n:'La Locanda',p:35,r:8.0,c:1972,best:1,a:'Unsere Wahl: 139 € für 4 Nächte. Zimmer mit Kingsize-Bett, eigenem Bad, Klima und Balkon, kostenlos stornierbar bis 30.1. Klein (15 m²), nur Treppen. Frühstück +15 €. Nicht das billigste Zimmer nehmen, dort liegt das Bad außerhalb.',q:'La Locanda Bangkok'},
+  {n:'Oldthaiheng',p:76,a:'Mehr Komfort: Deluxe-Zimmer in Chinatown, ca. 163 € mehr für 4 Nächte (Preis vom 27.12.).',q:'Oldthaiheng Hotel Bangkok Chinatown'}]},
+ krb:{alt:'Sabai Hotel (ursprüngliche Idee) hat für eure Tage nur noch Betten im Frauenschlafsaal, Aonang Lodge ist ausgebucht.',tip:'Rund um das Neujahr ist Ao Nang fast voll, also bald buchen. Longtail-Boote nach Railay/Phra Nang und die Hong-Islands-Tour starten am Strand, Monkey Trail beginnt am Südende.',L:[
+  {n:'Palm Tree Hideaway',p:55,r:9.6,c:109,best:1,a:'Unsere Wahl: 164 € für 3 Nächte. Eigenes kleines Haus (28 m²) mit Klima, Bad und Terrasse im Garten. Ca. 3 km vom Strand, also Songthaew oder Grab. Nicht stornierbar und am 28.12. nur noch eines frei.',q:'Palm Tree Hideaway Ao Nang'},
+  {n:'COSI Krabi Ao Nang Beach',p:148,r:8.1,c:1711,a:'Zentral mit Pool: wenige Minuten zu Fuß zum Strand, aber ca. 280 € teurer für 3 Nächte.',q:'COSI Krabi Ao Nang Beach'}]},
+ s3:{h:'Teil 1: günstig, 10.–13.2.',alt:'Lanta Siri (3,6 km von der Villa) ab 157 € für 3 Nächte, aber nur mit Ventilator und Gemeinschaftsbad. Mit eigenem Bad 223 € und nicht stornierbar.',tip:'Erst 3 Nächte günstig, dann 3 Nächte Villa. Beide Hotels liegen in Klong Khong, der Umzug am 13.2. dauert nur ein paar Minuten.',L:[
+  {n:'Cat Bungalow',p:74,r:9.2,c:715,best:1,a:'Unsere Wahl: 223 € für 3 Nächte mit Frühstück. Ca. 500 m von der Villa, eigenes Bad, Klima, Balkon. Kostenlos stornierbar bis 8.2. Zum Strand ca. 1 km.',q:'Cat Bungalow Koh Lanta'},
+  {n:'Lanta Wild Beach Resort',p:56,r:9.1,c:284,a:'Noch günstiger: 167 € für 3 Nächte. Bungalow mit Klima und eigenem Bad, nah am Strand und ebenfalls ca. 500 m von der Villa. Nicht stornierbar, ohne Frühstück, nur noch einer frei.',q:'Lanta Wild Beach Resort Koh Lanta'}]},
+ lan:{h:'Teil 2: Villa, 13.–16.2.',alt:'Thai House Beach Resort, ca. 184 € pro Nacht: Bungalows direkt am Long Beach, ohne Privatpool.',tip:'Euer Genuss-Stopp zum Schluss. Westküste (Klong Khong): Strandbars und Sonnenuntergang, Tauchschulen und Koh-Rok-Boote holen dort ab. Nationalpark und Old Town je ca. 25 Min. mit dem Tuk-Tuk.',L:[
+  {n:'Villas Luana',p:165,r:9.3,c:20,best:1,a:'Unsere Wahl: 496 € für 3 Nächte, kostenlos stornierbar bis 10.2. (ohne Storno 446 €). Eigene moderne Villa mit Privatpool, nur Erwachsene, 300 m zum Strand Klong Khong. Am 28.12. noch 2 frei.',q:'Villas Luana Koh Lanta'}]},
  phi:{alt:'Summer Sea ca. 99 € pro Nacht, direkt am Strand.',tip:'Am ruhigen Rand von Tonsai: zu Fuß zum Pier (Maya-Bay-Boote), zum Viewpoint und zu den Restaurants, aber nicht im lauten Partyviertel.',L:[
-  {n:'P.P. Casita',p:67,r:8.2,c:4383,a:'Günstig: einfache Bungalows mitten im Dorf, sehr viele Bewertungen. Abends etwas lauter.',q:'PP Casita Phi Phi'},
-  {n:'Panmanee Hotel',p:113,r:8.9,c:1544,best:1,a:'Upgrade: ruhiger, deutlich besser bewertet, nah am Pier. Lohnt sich, weil man auf Phi Phi sonst schlecht schläft.',q:'Panmanee Hotel Phi Phi'}]},
+  {n:'P.P. Casita',p:67,r:8.2,c:4383,best:1,a:'Unsere Wahl: 200 € für 3 Nächte mit Frühstück, kostenlos stornierbar bis 12.2. Einfacher Bungalow mitten im Dorf mit zwei Einzelbetten, abends etwas lauter. Nur Erwachsene.',q:'PP Casita Phi Phi'},
+  {n:'Panmanee Hotel',p:113,r:8.9,c:1544,a:'Upgrade: ruhiger, besser bewertet, nah am Pier, aber ca. 139 € mehr für 3 Nächte. Nehmen, wenn euch ruhiger Schlaf wichtig ist.',q:'Panmanee Hotel Phi Phi'}]},
  phu:{alt:'Luna ca. 64 € mit Frühstück und Pool (Booking 9,1) oder Atom ca. 57 €.',tip:'Nur 1 Nacht vor dem Flug: Strand Nai Yang, 10 Min. zum Flughafen. Stornierbar buchen.',L:[
   {n:'Sea Pines & Liberg',p:0,war:95,r:9.2,c:269,a:'Günstig: klein, sehr gut bewertet, nahe Strand und Flughafen.',q:'Sea Pines Liberg Nai Yang'},
   {n:"L'esprit de Naiyang",p:98,r:8.4,c:1703,best:1,a:'Upgrade: direkt am Strand mit kostenlosem Flughafentransfer, spart das Taxi am Morgen.',q:"L'esprit de Naiyang Phuket"}]},
  han:{tip:'Alle 3 Hanoi-Nächte (20.2., 24.2., 1.3.) im selben Hotel und die großen Koffer dort lassen. Altstadt am Hoan-Kiem-See: Bia Hoi, Foodtour und Egg Coffee zu Fuß, Abholung für Cao Bang und Ninh Binh meist am Hotel.',L:[
-  {n:'Hanoi La Cascada House',p:41,r:9.4,c:1110,a:'Günstig: Altstadt, sehr gut bewertet, Frühstück meist dabei. Auf ein Zimmer mit Fenster achten.',q:'Hanoi La Cascada House'},
-  {n:'Hanoi E Central Luxury Hotel',p:102,r:9.6,c:3700,best:1,a:'Upgrade: ruhige Seitenstraße am See, Deluxe mit Fenster und Frühstück. Lohnt sich, weil ihr nach Cao Bang und dem Schiff spät und müde ankommt.',q:'Hanoi E Central Luxury Hotel'}]},
+  {n:'Hanoi La Cascada House',p:46,r:9.4,c:1110,best:1,a:'Unsere Wahl: 137 € für alle 3 Nächte, jeweils bis 2 Tage vorher kostenlos stornierbar. Altstadt, Deluxe-Zimmer 22 m² mit Fenster. Ohne Frühstück.',q:'Hanoi La Cascada House'},
+  {n:'Hanoi E Central Luxury Hotel',p:102,r:9.6,c:3700,a:'Upgrade: ruhige Seitenstraße am See, Deluxe mit Fenster und Frühstück, ca. 170 € mehr für 3 Nächte.',q:'Hanoi E Central Luxury Hotel'}]},
  nbh:{tip:'In Tam Coc wohnen: zu Fuß zum Bootsanleger und zu den Restaurants, Trang An, Hoa Lu, Bai Dinh und Mua-Höhle 10 bis 25 Min. mit Rad oder Grab.',L:[
   {n:'The Sun Tam Coc Hotel',p:43,r:9.1,c:600,a:'Günstig: zentral in Tam Coc, mit Pool.',q:'The Sun Tam Coc Hotel Ninh Binh'},
   {n:'Tam Coc Serenity Hotel & Bungalow',p:69,r:9.0,c:2150,best:1,a:'Upgrade (+26 €): eigener Bungalow mit Blick auf die Karstberge. Lohnt sich bei 3 Nächten.',q:'Tam Coc Serenity Hotel Bungalow Ninh Binh'}]},
@@ -2487,8 +2490,8 @@ const HOTEL_TOP={
   {n:'Kawaguchiko Lakeside Hotel',p:149,r:9.6,c:0,best:1,a:'Günstig und unser Tipp: kleiner Ryokan am See mit Onsen und Shuttle.',q:'Kawaguchiko Lakeside Hotel'},
   {n:'Kasuitei Ooya',p:238,r:9.0,c:0,a:'Upgrade: Fuji-Blick über den See aus dem Zimmer und Freiluftbad. Lohnt sich nur, wenn euch der Fuji-Blick vom Zimmer viel wert ist.',q:'Kasuitei Ooya Kawaguchiko'}]},
  kyo:{alt:'Forza über SlickTrip ca. 86 € pro Nacht, Bedingungen prüfen. Übernachtungssteuer ca. 14 € für euch beide, meist vor Ort.',tip:'Zuerst buchen, Kyoto ist im März am schnellsten voll. Zwischen Gion und Nishiki-Markt wohnen: Gion, Pontocho, Kiyomizu zu Fuß, Hankyu nach Arashiyama, Keihan nach Fushimi Inari, JR/Kintetsu nach Nara.',L:[
-  {n:'Hotel Vista Premio Kyoto Nagomi-tei',p:66,r:9.0,c:2190,a:'Günstig: 8 Min. zur U-Bahn Karasuma-Oike, bestes Preis-Leistungs-Verhältnis. Nach Gion ca. 20 Min. zu Fuß.',q:'Hotel Vista Premio Kyoto Nagomi tei'},
-  {n:'Hotel Forza Kyoto Shijo Kawaramachi',p:119,r:9.1,c:3580,best:1,a:'Upgrade (+53 €): direkt am Bahnhof Kawaramachi, Gion und Pontocho in 5 Min.',q:'Hotel Forza Kyoto Shijo Kawaramachi'}]},
+  {n:'Hotel Vista Premio Kyoto Nagomi-tei',p:66,r:9.0,c:2190,best:1,a:'Unsere Wahl: 198 € für 3 Nächte, kostenlos stornierbar bis 1.3. 8 Min. zur U-Bahn Karasuma-Oike, nach Gion ca. 20 Min. zu Fuß.',q:'Hotel Vista Premio Kyoto Nagomi tei'},
+  {n:'Hotel Forza Kyoto Shijo Kawaramachi',p:119,r:9.1,c:3580,a:'Upgrade (+53 € pro Nacht): direkt am Bahnhof Kawaramachi, Gion und Pontocho in 5 Min.',q:'Hotel Forza Kyoto Shijo Kawaramachi'}]},
  osa:{alt:'Dotonbori Royal II ca. 85 € pro Nacht (Booking 8,8) oder APA Namba Shinsaibashi ca. 77 €.',tip:'In Namba wohnen: Dotonbori, Kuromon-Markt und Shinsekai zu Fuß, Nankai-Zug direkt zum Flughafen KIX (Abflug 15.3. 19:00).',L:[
   {n:'PG Kuromon Apartment',p:97,r:9.1,c:1104,a:'Günstig: Apartment am Kuromon-Markt, U-Bahn Nipponbashi, 10 Min. nach Dotonbori.',q:'PG Kuromon Osaka'},
   {n:'Dotonbori Hotel',p:0,war:108,r:8.8,c:3650,best:1,a:'Upgrade: mitten in Dotonbori, 5 Min. zum Bahnhof Namba. Lohnt sich für den letzten Abend und kurze Wege mit Koffern zum Nankai.',q:'Dotonbori Hotel Osaka'}]}
@@ -3041,10 +3044,10 @@ const TRIPS={
   viewkeys:['world','all','th','vn','jp'],viewAll:{n:'Asien',bb:[95,3.5,143,41],lvl:0},
   reglbl:[['th','THAILAND',99.4,11.2,'middle'],['vn','VIETNAM',110,18.6,'start'],['jp','JAPAN',140.8,32.6,'middle']],
   buckets:B_BUCKETS,first:'bkk',last:'osa',
-  costNote:'Zu zweit ca. 12.100 € mit unseren Empfehlungen (günstig ca. 9.200 €, Upgrade ca. 13.400 €), inklusive Essen und gebuchter Langstrecke. Ohne Tauchkurs, Kawazu-Ausflug und Souvenirs. Preischeck vom 27.12.2026.',
+  costNote:'Zu zweit ca. 10.800 € mit den ausgewählten Hotels und Flügen (vorher ca. 12.100 €), inklusive Essen und gebuchter Langstrecke. Tokyo ist mit Comfort ERA und Osaka mit Dotonbori Royal II gerechnet. Ohne Tauchkurs, Kawazu-Ausflug und Souvenirs. Stand 28.12.2026.',
   costTotal:'ca. 4.600–6.700 €',
-  costTip:'Größte Hebel: günstigere Hotels auf Koh Lanta und in Tokyo, China Southern statt Direktflug nach Tokyo und Fähren statt Speedboat.',
-  flight:'Zürich → Bangkok (Di 2.2., nonstop) und Osaka → Zürich (Mo 15.3., über Shanghai) sind gebucht. Dazwischen Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2., Umstieg Bangkok) und Hanoi–Tokyo (2.3., Tagflug mit Umstieg Hongkong). Fähren, Busse, Fuji Excursion, Fuji-Bus und Shinkansen übernehmen den Rest.',
+  costTip:'Schon eingerechnet: günstigere Hotels, Koh Lanta geteilt und China Southern nach Tokyo. Weitere Hebel: Fähren statt Speedboat und Thai Lion nach Krabi.',
+  flight:'Zürich → Bangkok (Di 2.2., nonstop) und Osaka → Zürich (Mo 15.3., über Shanghai) sind gebucht. Dazwischen Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2., Umstieg Bangkok) und Hanoi–Tokyo (2.3., China Southern, Umstieg Guangzhou). Fähren, Busse, Fuji Excursion, Fuji-Bus und Shinkansen übernehmen den Rest.',
   costx:B_COSTX,board:B_BOARD,quellen:B_QUELLEN,
   quellenNote:'Die Reise folgt eurer Route vom 9.12.2026: Bangkok mit Chinesischem Neujahr, Süden mit Ao Nang, Koh Lanta und Koh Phi Phi, Nordvietnam mit Cao-Bang-Loop, Ninh Binh und Lan-Ha-Bucht, Japan mit Tokyo, Kawaguchiko, Kyoto und Osaka (seit 27.12.2026 ohne Rückweg über Tokyo). Die Quellen unten stützen die Fakten zu Flügen, Fähren, Zügen, Einreise und Preisen.',
   dots:['th','vn','jp']}
@@ -3089,6 +3092,11 @@ try{if(!localStorage.getItem('asien27preise2712')){
   if(!store.set.ratesAt&&Object.keys(R).every(k=>store.set.rates[k]===R[k][0])){Object.keys(R).forEach(k=>{store.set.rates[k]=R[k][1]});store.set.ratesAt='27.12.2026'}
   Object.keys(B).forEach(k=>{if(num(store.set.buckets[k])===B[k])store.set.buckets[k]=B_BUCKETS[k]});
   save();localStorage.setItem('asien27preise2712','1')}}catch(e){}
+/* 28.12.2026: Sparplan (günstigere Hotels, Koh Lanta geteilt, China Southern). Nur ersetzen, was noch auf dem Wert vom 27.12. steht. */
+try{if(!localStorage.getItem('asien27sparen2812')){
+  const B={inner:1780,th:3290,vn:1610,jp:2840};let n=0;
+  Object.keys(B).forEach(k=>{if(num(store.set.buckets[k])===B[k]){store.set.buckets[k]=B_BUCKETS[k];n++}});
+  if(n)save();localStorage.setItem('asien27sparen2812','1')}}catch(e){}
 
 /* ---------- Ansichten ---------- */
 function wxCard(stop,i,rl){
@@ -3876,8 +3884,8 @@ function hotelScore(stop,x){
   return [bk,ta].filter(Boolean).join(' · ')||'noch keine Bewertung';
 }
 function hotelTop(b){
-  const T=HOTEL_TOP[b.stop];
-  return `<div class="hotl top"><h4>Unsere 2 Vorschläge</h4>${T.tip?`<p class="note">${esc(T.tip)}</p>`:''}<ul>`+T.L.map(x=>`<li><b>${x.best?'★ ':''}${esc(x.n)}</b><span class="hp">${x.p?'ca. '+x.p+' € pro Nacht für zwei':'Preis prüfen (zuletzt '+x.war+' €, am 27.12. nichts angezeigt)'} · Booking ${String(x.r).replace('.',',')}/10${x.c?' ('+x.c.toLocaleString('de-DE')+' Bewertungen)':''}${x.best?' · Empfehlung':''}</span><span class="note">${esc(x.a)}</span><span class="lk"><a href="${bookingU(x,b)}" target="_blank" rel="noopener">Booking ↗</a><a href="${gHotelsU(x)}" target="_blank" rel="noopener">Preise vergleichen ↗</a><a href="${mapsQ(x.q)}" target="_blank" rel="noopener">Karte ↗</a></span></li>`).join('')+'</ul>'+(T.alt?`<p class="note"><b>Bessere oder verfügbare Alternative:</b> ${esc(T.alt)}</p>`:'')+'<p class="note">Booking-Preise vom 27.12.2026, ohne Abendessen.</p></div>';
+  const T=HOTEL_TOP[b.id]||HOTEL_TOP[b.stop];
+  return `<div class="hotl top"><h4>${T.h?esc(T.h):T.L.length>1?'Unsere 2 Vorschläge':'Unser Vorschlag'}</h4>${T.tip?`<p class="note">${esc(T.tip)}</p>`:''}<ul>`+T.L.map(x=>`<li><b>${x.best?'★ ':''}${esc(x.n)}</b><span class="hp">${x.p?'ca. '+x.p+' € pro Nacht für zwei':'Preis prüfen (zuletzt '+x.war+' €, am 27.12. nichts angezeigt)'}${x.r?' · Booking '+String(x.r).replace('.',',')+'/10':''}${x.c?' ('+x.c.toLocaleString('de-DE')+' Bewertungen)':''}${x.best?' · Empfehlung':''}</span><span class="note">${esc(x.a)}</span><span class="lk"><a href="${bookingU(x,b)}" target="_blank" rel="noopener">Booking ↗</a><a href="${gHotelsU(x)}" target="_blank" rel="noopener">Preise vergleichen ↗</a><a href="${mapsQ(x.q)}" target="_blank" rel="noopener">Karte ↗</a></span></li>`).join('')+'</ul>'+(T.alt?`<p class="note"><b>Alternative:</b> ${esc(T.alt)}</p>`:'')+'<p class="note">Booking-Preise vom 27. und 28.12.2026, ohne Abendessen.</p></div>';
 }
 function hotelIdeas(b){
   const H=HOTELS[b.stop],st=STOPS[b.stop].st,top=typeof HOTEL_TOP!=='undefined'&&HOTEL_TOP[b.stop];
