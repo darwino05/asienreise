@@ -1917,7 +1917,7 @@ const B_DAYS=[
  ['→ Koh Lanta','lan','Boot Ao Nang–Koh Lanta (Abfahrt ca. 10:30, ca. 1,5–2,5 Std.); Strand, Sonnenuntergang'],
  ['Koh Lanta','lan','Mu-Ko-Lanta-Nationalpark mit Leuchtturm, nachmittags Lanta Old Town'],
  ['Koh Lanta','lan','Schnorcheltour nach Koh Rok'],
- ['Koh Lanta','lan','Hotelwechsel: vormittags mit dem Tuk-Tuk vom Cat Bungalow zur Villa (ca. 500 m), Check-in am Nachmittag, dann Privatpool, Strand und Sonnenuntergang'],
+ ['Koh Lanta','lan','Freier Tag: Strand, Pool, Massage, Sonnenuntergang an der Westküste'],
  ['Koh Lanta','lan','Freier Tag: Roller über die Insel oder Tauchtag'],
  ['Koh Lanta','lan','Freier Tag am Strand, abends Seafood'],
  ['→ Koh Phi Phi','phi','Fähre nach Phi Phi (Vorschlag 12:30, ca. 30–60 Min.); Viewpoint zum Sonnenuntergang, abends Ton Sai'],
@@ -1953,8 +1953,7 @@ const B_DAYS=[
 const B_SEED=[
  {id:'s1',k:'stay',stop:'bkk',a:1,b:4,t:'Bangkok'},
  {id:'s2',k:'stay',stop:'krb',a:5,b:7,t:'Ao Nang'},
- {id:'s3',k:'stay',stop:'lan',a:8,b:10,t:'Koh Lanta, Teil 1: günstiges Hotel'},
- {id:'s18',k:'stay',stop:'lan',a:11,b:13,t:'Koh Lanta, Teil 2: Villa mit Privatpool'},
+ {id:'s3',k:'stay',stop:'lan',a:8,b:13,t:'Koh Lanta'},
  {id:'s4',k:'stay',stop:'phi',a:14,b:16,t:'Koh Phi Phi'},
  {id:'s5',k:'stay',stop:'phu',a:17,b:17,t:'Nai Yang (Phuket)'},
  {id:'s6',k:'stay',stop:'han',a:18,b:18,t:'Hanoi (Ankunft)'},
@@ -2017,9 +2016,9 @@ const B_ENTRY=[
  {st:'vn',n:'Vietnam',r:'E-Visum nötig (25 USD, ca. 3 Werktage). Österreich steht nicht auf der Liste der Länder mit 45 Tagen visumfrei.',w:'Mindestens 2–3 Wochen vorher auf evisa.gov.vn'},
  {st:'jp',n:'Japan',r:'Visumfrei bis 90 Tage. Visit Japan Web ist optional und beschleunigt die Einreise. Die geplante Einreise-Genehmigung JESTA kommt frühestens 2028.',w:'Vor dem Flug nach Tokyo'}
 ];
-const B_RECO=['Die Route vom 9.12.2026: Thailand 17 Nächte, Nordvietnam 10 Nächte, Japan 13 Nächte, zusammen 40 Nächte. Südostasien zuerst, Japan zuletzt, weil die frühe Blüte (Kawazu, Pflaumen) Ende Februar und Anfang März zu sehen ist.','Nur einmal in den Süden fliegen (Bangkok–Krabi), danach Boote entlang der Inselkette. Koh Lanta bekommt sechs Nächte als ruhige Mitte der Reise: erst drei im günstigen Hotel, dann drei in der Villa mit Privatpool gleich daneben. Die Aufteilung im Süden ist ein Vorschlag.','Drei Kurzflüge: Bangkok–Krabi, Phuket–Hanoi und Hanoi–Tokyo (2.3. am Tag mit Umstieg in Guangzhou). Dazwischen Fähre, Bus, Zug und Shinkansen.','Vietnam ganz ohne Extraflug: Hanoi, Cao-Bang-Loop als Beifahrer mit Easy Rider (ruhiger als Ha Giang, mit dem Ban-Gioc-Wasserfall), drei Nächte Ninh Binh mit Reisfeldern und eine Nacht auf dem Schiff in der Lan-Ha-Bucht. Den Teil plant Annika.','Kawaguchiko statt Hakone: Der Fuji ist im Winter an 82–100 % der Vormittage zu sehen (Hakone 68–90 %), näher am Berg und mit Blick über den See. Ryokan mit Onsen und Fuji-Blick, Chureito-Pagode am Morgen.','In Japan nie doppelt fahren: Tokyo fünf Nächte am Stück, dann Kawaguchiko und vom Fuji mit Bus und Shinkansen über Mishima direkt nach Kyoto. So wechselt ihr das Hotel nur dreimal.','Kawazu ist nur noch ein optionaler Tagesausflug am 3.3., eher am Ende der Blüte (volle Blüte meist 12.–28.2., Fest bis 7.3.). Entscheiden Ende Februar, Alternative Kamakura.','Alles kostenlos stornierbar buchen, solange die Route nicht ganz fix ist. Das kostet im Median ca. 9 % mehr, für die ganze Reise ca. 200–280 €, in Thailand oft gar nichts.','Reihenfolge: 1. die drei Kurzflüge, 2. Japan-Unterkünfte (Kyoto zuerst), 3. Thailand-Unterkünfte rund ums Neujahr, 4. Vietnam-Touren, 5. Versicherung, 6. E-Visum, TDAC und Visit Japan Web.','Fushimi Inari und Nishiki-Markt vor 9 Uhr besuchen, danach wird es sehr voll.','Golden Gai in Tokyo am besten ab etwa 20 Uhr. Viele Bars haben eine kleine Sitzgebühr und nur wenige Plätze.'];
+const B_RECO=['Die Route vom 9.12.2026: Thailand 17 Nächte, Nordvietnam 10 Nächte, Japan 13 Nächte, zusammen 40 Nächte. Südostasien zuerst, Japan zuletzt, weil die frühe Blüte (Kawazu, Pflaumen) Ende Februar und Anfang März zu sehen ist.','Nur einmal in den Süden fliegen (Bangkok–Krabi), danach Boote entlang der Inselkette. Koh Lanta bekommt sechs Nächte als ruhige Mitte der Reise, alle im selben Hotel. Die Aufteilung im Süden ist ein Vorschlag.','Drei Kurzflüge: Bangkok–Krabi, Phuket–Hanoi und Hanoi–Tokyo (2.3. am Tag mit Umstieg in Guangzhou). Dazwischen Fähre, Bus, Zug und Shinkansen.','Vietnam ganz ohne Extraflug: Hanoi, Cao-Bang-Loop als Beifahrer mit Easy Rider (ruhiger als Ha Giang, mit dem Ban-Gioc-Wasserfall), drei Nächte Ninh Binh mit Reisfeldern und eine Nacht auf dem Schiff in der Lan-Ha-Bucht. Den Teil plant Annika.','Kawaguchiko statt Hakone: Der Fuji ist im Winter an 82–100 % der Vormittage zu sehen (Hakone 68–90 %), näher am Berg und mit Blick über den See. Ryokan mit Onsen und Fuji-Blick, Chureito-Pagode am Morgen.','In Japan nie doppelt fahren: Tokyo fünf Nächte am Stück, dann Kawaguchiko und vom Fuji mit Bus und Shinkansen über Mishima direkt nach Kyoto. So wechselt ihr das Hotel nur dreimal.','Kawazu ist nur noch ein optionaler Tagesausflug am 3.3., eher am Ende der Blüte (volle Blüte meist 12.–28.2., Fest bis 7.3.). Entscheiden Ende Februar, Alternative Kamakura.','Alles kostenlos stornierbar buchen, solange die Route nicht ganz fix ist. Das kostet im Median ca. 9 % mehr, für die ganze Reise ca. 200–280 €, in Thailand oft gar nichts.','Reihenfolge: 1. die drei Kurzflüge, 2. Japan-Unterkünfte (Kyoto zuerst), 3. Thailand-Unterkünfte rund ums Neujahr, 4. Vietnam-Touren, 5. Versicherung, 6. E-Visum, TDAC und Visit Japan Web.','Fushimi Inari und Nishiki-Markt vor 9 Uhr besuchen, danach wird es sehr voll.','Golden Gai in Tokyo am besten ab etwa 20 Uhr. Viele Bars haben eine kleine Sitzgebühr und nur wenige Plätze.'];
 const B_BKT=[['lang','Langstreckenflug'],['inner','Flüge, Züge & Fähren Asien'],['th','Thailand'],['vn','Vietnam'],['jp','Japan'],['misc','Versicherung, Visa, eSIM']];
-const B_BUCKETS={lang:2125,inner:1550,th:2560,vn:1440,jp:2680,misc:440}; /* für 2, Sparplan vom 28.12.2026, Summe ca. 10.800 € */
+const B_BUCKETS={lang:2125,inner:1550,th:2420,vn:1440,jp:2680,misc:440}; /* für 2, Stand 31.12.2026, Summe ca. 10.650 € */
 const B_DAYACTS=[
  [],
  ['bkk-yaowarat'],
@@ -2094,7 +2093,7 @@ const B_COSTX={
  cats:[
   {n:'Langstreckenflug (gebucht)',lo:1063,mid:1063,hi:1063,spar:'Gebucht über Gotogate.',mehr:'Miles & More (Star Alliance) nachtragen lassen.'},
   {n:'3 Flüge in Asien inkl. Koffer',lo:485,mid:540,hi:690,spar:'Thai Lion nach Krabi. China Southern nach Tokyo ist schon eingerechnet.',mehr:'Direktflug Hanoi–Tokyo und Thai Airways ab Phuket.'},
-  {n:'Unterkunft (40 Nächte)',lo:1180,mid:1490,hi:2285,spar:'Auf Koh Lanta alle 6 Nächte im günstigen Hotel statt 3 in der Villa.',mehr:'Privatpool auf Koh Lanta für alle 6 Nächte, Fuji-Blick in Kawaguchiko, größere Zimmer in Tokyo.'},
+  {n:'Unterkunft (40 Nächte)',lo:1180,mid:1420,hi:2285,spar:'Auf Koh Lanta ein einfaches Hotel ohne Pool.',mehr:'Villa mit Privatpool auf Koh Lanta, Fuji-Blick in Kawaguchiko, größere Zimmer in Tokyo.'},
   {n:'Essen und Trinken',lo:650,mid:825,hi:1000,spar:'Streetfood, Konbini-Frühstück, Mittagsmenüs in Japan.',mehr:'Restaurants, Izakaya, Golden-Gai-Abende, Ryokan-Dinner.'},
   {n:'Aktivitäten und Eintritte',lo:615,mid:710,hi:845,spar:'Tempel, Märkte und Strände statt Touren.',mehr:'Maya-Bay-Boot, Koh Rok, Cao-Bang-Loop, Schiff in der Lan-Ha-Bucht, teamLab, Kochkurs.'},
   {n:'Fähren, Züge, Busse und Nahverkehr',lo:415,mid:555,hi:585,spar:'Fähre statt Speedboat, Metro, Bus und Songthaew.',mehr:'Taxi und Grab, Mietroller auf Lanta.'},
@@ -2460,14 +2459,12 @@ const HOTEL_TOP={
  bkk:{alt:'ASAI Bangkok Chinatown, ca. 109 € pro Nacht: schöner und direkt an der MRT, aber dreimal so teuer.',tip:'Chinatown: ideal für CNY am 6.2. (Yaowarat zu Fuß) und nah an Wat Pho, Grand Palace und Wat Arun.',L:[
   {n:'La Locanda',p:35,r:8.0,c:1972,best:1,a:'Unsere Wahl: 139 € für 4 Nächte. Zimmer mit Kingsize-Bett, eigenem Bad, Klima und Balkon, kostenlos stornierbar bis 30.1. Klein (15 m²), nur Treppen. Frühstück +15 €. Nicht das billigste Zimmer nehmen, dort liegt das Bad außerhalb.',q:'La Locanda Bangkok'},
   {n:'Oldthaiheng',p:76,a:'Mehr Komfort: Deluxe-Zimmer in Chinatown, ca. 163 € mehr für 4 Nächte (Preis vom 27.12.).',q:'Oldthaiheng Hotel Bangkok Chinatown'}]},
- krb:{alt:'Sabai Hotel (ursprüngliche Idee) hat für eure Tage nur noch Betten im Frauenschlafsaal, Aonang Lodge ist ausgebucht.',tip:'Rund um das Neujahr ist Ao Nang fast voll, also bald buchen. Longtail-Boote nach Railay/Phra Nang und die Hong-Islands-Tour starten am Strand, Monkey Trail beginnt am Südende.',L:[
-  {n:'Palm Tree Hideaway',p:55,r:9.6,c:109,best:1,a:'Unsere Wahl: 164 € für 3 Nächte. Eigenes kleines Haus (28 m²) mit Klima, Bad und Terrasse im Garten. Ca. 3 km vom Strand, also Songthaew oder Grab. Nicht stornierbar und am 28.12. nur noch eines frei.',q:'Palm Tree Hideaway Ao Nang'},
-  {n:'COSI Krabi Ao Nang Beach',p:148,r:8.1,c:1711,a:'Zentral mit Pool: wenige Minuten zu Fuß zum Strand, aber ca. 280 € teurer für 3 Nächte.',q:'COSI Krabi Ao Nang Beach'}]},
- s3:{h:'Teil 1: günstig, 10.–13.2.',alt:'Lanta Siri (3,6 km von der Villa) ab 157 € für 3 Nächte, aber nur mit Ventilator und Gemeinschaftsbad. Mit eigenem Bad 223 € und nicht stornierbar.',tip:'Erst 3 Nächte günstig, dann 3 Nächte Villa. Beide Hotels liegen in Klong Khong, der Umzug am 13.2. dauert nur ein paar Minuten.',L:[
-  {n:'Cat Bungalow',p:74,r:9.2,c:715,best:1,a:'Unsere Wahl: 223 € für 3 Nächte mit Frühstück. Ca. 500 m von der Villa, eigenes Bad, Klima, Balkon. Kostenlos stornierbar bis 8.2. Zum Strand ca. 1 km.',q:'Cat Bungalow Koh Lanta'},
-  {n:'Lanta Wild Beach Resort',p:56,r:9.1,c:284,a:'Noch günstiger: 167 € für 3 Nächte. Bungalow mit Klima und eigenem Bad, nah am Strand und ebenfalls ca. 500 m von der Villa. Nicht stornierbar, ohne Frühstück, nur noch einer frei.',q:'Lanta Wild Beach Resort Koh Lanta'}]},
- lan:{h:'Teil 2: Villa, 13.–16.2.',alt:'Thai House Beach Resort, ca. 184 € pro Nacht: Bungalows direkt am Long Beach, ohne Privatpool.',tip:'Euer Genuss-Stopp zum Schluss. Westküste (Klong Khong): Strandbars und Sonnenuntergang, Tauchschulen und Koh-Rok-Boote holen dort ab. Nationalpark und Old Town je ca. 25 Min. mit dem Tuk-Tuk.',L:[
-  {n:'Villas Luana',p:165,r:9.3,c:20,best:1,a:'Unsere Wahl: 496 € für 3 Nächte, kostenlos stornierbar bis 10.2. (ohne Storno 446 €). Eigene moderne Villa mit Privatpool, nur Erwachsene, 300 m zum Strand Klong Khong. Am 28.12. noch 2 frei.',q:'Villas Luana Koh Lanta'}]},
+ krb:{alt:'COSI Krabi Ao Nang Beach, ca. 148 € pro Nacht: zentral mit Pool, wenige Minuten zu Fuß zum Strand, aber viel teurer.',tip:'Rund um das Neujahr ist Ao Nang fast voll, also bald buchen. Longtail-Boote nach Railay/Phra Nang und die Hong-Islands-Tour starten am Strand, Monkey Trail beginnt am Südende.',L:[
+  {n:'At Thara Aonang',p:62,r:8.4,best:1,a:'Unser Vorschlag: 186 € für 3 Nächte, kostenlos stornierbar bis 4.2. Eigenes Haus (30 m²) mit Klima, Bad und Pool in der Anlage. Ca. 1,5 km zum Strand, mit Songthaew oder Grab. Am 31.12. noch 2 frei.',q:'At Thara Aonang Krabi'},
+  {n:'Kalamung Resort',p:55,r:9.2,a:'Etwas günstiger und besser bewertet: 164 € für 3 Nächte. Am 31.12. nur noch ein Zimmer frei.',q:'Kalamung Resort and Pool Villas Ao Nang'}]},
+ lan:{alt:'Günstiger ohne Pool: Cat Bungalow, ca. 75 € pro Nacht (Booking 9,2, Klong Khong). Mit Privatpool: Villas Luana, ca. 165 € pro Nacht.',tip:'Alle 6 Nächte in einem Hotel, kein Umzug. Klong Nin liegt südlich und ruhig: langer Strand mit Restaurants, Nationalpark und Old Town sind näher als von Klong Khong. Für Tauchkurs und Koh Rok die Abholung am Hotel klären.',L:[
+  {n:'Andawa Lanta Resort',p:92,r:8.5,c:216,best:1,a:'Unsere Wahl: 554 € für 6 Nächte (625 € mit Frühstück), kostenlos stornierbar bis 2.2. Zimmer mit Poolblick (22 m²), Klima, Bad und Balkon. Pool, 800 m zum Strand Klong Nin, kostenloser Shuttle zum Saladan Pier. Am 31.12. noch 3 frei.',q:'Andawa Lanta Resort Koh Lanta'},
+  {n:'Thawat Villa Boutique Resort',p:110,r:9.4,c:172,a:'Besser bewertet, ca. 100 € mehr: 657 € für 6 Nächte. Pool, 700 m zum Strand Klong Khong. Nicht stornierbar.',q:'Thawat Villa Boutique Resort Koh Lanta'}]},
  phi:{alt:'Summer Sea ca. 99 € pro Nacht, direkt am Strand.',tip:'Am ruhigen Rand von Tonsai: zu Fuß zum Pier (Maya-Bay-Boote), zum Viewpoint und zu den Restaurants, aber nicht im lauten Partyviertel.',L:[
   {n:'P.P. Casita',p:67,r:8.2,c:4383,best:1,a:'Unsere Wahl: 200 € für 3 Nächte mit Frühstück, kostenlos stornierbar bis 12.2. Einfacher Bungalow mitten im Dorf mit zwei Einzelbetten, abends etwas lauter. Nur Erwachsene.',q:'PP Casita Phi Phi'},
   {n:'Panmanee Hotel',p:113,r:8.9,c:1544,a:'Upgrade: ruhiger, besser bewertet, nah am Pier, aber ca. 139 € mehr für 3 Nächte. Nehmen, wenn euch ruhiger Schlaf wichtig ist.',q:'Panmanee Hotel Phi Phi'}]},
@@ -3044,9 +3041,9 @@ const TRIPS={
   viewkeys:['world','all','th','vn','jp'],viewAll:{n:'Asien',bb:[95,3.5,143,41],lvl:0},
   reglbl:[['th','THAILAND',99.4,11.2,'middle'],['vn','VIETNAM',110,18.6,'start'],['jp','JAPAN',140.8,32.6,'middle']],
   buckets:B_BUCKETS,first:'bkk',last:'osa',
-  costNote:'Zu zweit ca. 10.800 € mit den ausgewählten Hotels und Flügen (vorher ca. 12.100 €), inklusive Essen und gebuchter Langstrecke. Tokyo ist mit Comfort ERA und Osaka mit Dotonbori Royal II gerechnet. Ohne Tauchkurs, Kawazu-Ausflug und Souvenirs. Stand 28.12.2026.',
+  costNote:'Zu zweit ca. 10.650 € mit den ausgewählten Hotels und Flügen (vorher ca. 12.100 €), inklusive Essen und gebuchter Langstrecke. Tokyo ist mit Comfort ERA und Osaka mit Dotonbori Royal II gerechnet. Ohne Tauchkurs, Kawazu-Ausflug und Souvenirs. Stand 31.12.2026.',
   costTotal:'ca. 4.600–6.700 €',
-  costTip:'Schon eingerechnet: günstigere Hotels, Koh Lanta geteilt und China Southern nach Tokyo. Weitere Hebel: Fähren statt Speedboat und Thai Lion nach Krabi.',
+  costTip:'Schon eingerechnet: günstigere Hotels und China Southern nach Tokyo. Weitere Hebel: Fähren statt Speedboat und Thai Lion nach Krabi.',
   flight:'Zürich → Bangkok (Di 2.2., nonstop) und Osaka → Zürich (Mo 15.3., über Shanghai) sind gebucht. Dazwischen Bangkok–Krabi (7.2.), Phuket–Hanoi (20.2., Umstieg Bangkok) und Hanoi–Tokyo (2.3., China Southern, Umstieg Guangzhou). Fähren, Busse, Fuji Excursion, Fuji-Bus und Shinkansen übernehmen den Rest.',
   costx:B_COSTX,board:B_BOARD,quellen:B_QUELLEN,
   quellenNote:'Die Reise folgt eurer Route vom 9.12.2026: Bangkok mit Chinesischem Neujahr, Süden mit Ao Nang, Koh Lanta und Koh Phi Phi, Nordvietnam mit Cao-Bang-Loop, Ninh Binh und Lan-Ha-Bucht, Japan mit Tokyo, Kawaguchiko, Kyoto und Osaka (seit 27.12.2026 ohne Rückweg über Tokyo). Die Quellen unten stützen die Fakten zu Flügen, Fähren, Zügen, Einreise und Preisen.',
@@ -3097,6 +3094,10 @@ try{if(!localStorage.getItem('asien27sparen2812')){
   const B={inner:1780,th:3290,vn:1610,jp:2840};let n=0;
   Object.keys(B).forEach(k=>{if(num(store.set.buckets[k])===B[k]){store.set.buckets[k]=B_BUCKETS[k];n++}});
   if(n)save();localStorage.setItem('asien27sparen2812','1')}}catch(e){}
+/* 31.12.2026: Koh Lanta wieder ein Hotel (Andawa). */
+try{if(!localStorage.getItem('asien27lanta3112')){if(num(store.set.buckets.th)===2560){store.set.buckets.th=B_BUCKETS.th;save()}localStorage.setItem('asien27lanta3112','1')}}catch(e){}
+/* 31.12.2026: Ao Nang jetzt At Thara statt Palm Tree (ausgebucht). */
+try{if(!localStorage.getItem('asien27krabi3112')){if(num(store.set.buckets.th)===2400){store.set.buckets.th=B_BUCKETS.th;save()}localStorage.setItem('asien27krabi3112','1')}}catch(e){}
 
 /* ---------- Ansichten ---------- */
 function wxCard(stop,i,rl){
@@ -3885,7 +3886,7 @@ function hotelScore(stop,x){
 }
 function hotelTop(b){
   const T=HOTEL_TOP[b.id]||HOTEL_TOP[b.stop];
-  return `<div class="hotl top"><h4>${T.h?esc(T.h):T.L.length>1?'Unsere 2 Vorschläge':'Unser Vorschlag'}</h4>${T.tip?`<p class="note">${esc(T.tip)}</p>`:''}<ul>`+T.L.map(x=>`<li><b>${x.best?'★ ':''}${esc(x.n)}</b><span class="hp">${x.p?'ca. '+x.p+' € pro Nacht für zwei':'Preis prüfen (zuletzt '+x.war+' €, am 27.12. nichts angezeigt)'}${x.r?' · Booking '+String(x.r).replace('.',',')+'/10':''}${x.c?' ('+x.c.toLocaleString('de-DE')+' Bewertungen)':''}${x.best?' · Empfehlung':''}</span><span class="note">${esc(x.a)}</span><span class="lk"><a href="${bookingU(x,b)}" target="_blank" rel="noopener">Booking ↗</a><a href="${gHotelsU(x)}" target="_blank" rel="noopener">Preise vergleichen ↗</a><a href="${mapsQ(x.q)}" target="_blank" rel="noopener">Karte ↗</a></span></li>`).join('')+'</ul>'+(T.alt?`<p class="note"><b>Alternative:</b> ${esc(T.alt)}</p>`:'')+'<p class="note">Booking-Preise vom 27. und 28.12.2026, ohne Abendessen.</p></div>';
+  return `<div class="hotl top"><h4>${T.h?esc(T.h):T.L.length>1?'Unsere 2 Vorschläge':'Unser Vorschlag'}</h4>${T.tip?`<p class="note">${esc(T.tip)}</p>`:''}<ul>`+T.L.map(x=>`<li><b>${x.best?'★ ':''}${esc(x.n)}</b><span class="hp">${x.p?'ca. '+x.p+' € pro Nacht für zwei':'Preis prüfen (zuletzt '+x.war+' €, am 27.12. nichts angezeigt)'}${x.r?' · Booking '+String(x.r).replace('.',',')+'/10':''}${x.c?' ('+x.c.toLocaleString('de-DE')+' Bewertungen)':''}${x.best?' · Empfehlung':''}</span><span class="note">${esc(x.a)}</span><span class="lk"><a href="${bookingU(x,b)}" target="_blank" rel="noopener">Booking ↗</a><a href="${gHotelsU(x)}" target="_blank" rel="noopener">Preise vergleichen ↗</a><a href="${mapsQ(x.q)}" target="_blank" rel="noopener">Karte ↗</a></span></li>`).join('')+'</ul>'+(T.alt?`<p class="note"><b>Alternative:</b> ${esc(T.alt)}</p>`:'')+'<p class="note">Booking-Preise vom 27. bis 31.12.2026, ohne Abendessen.</p></div>';
 }
 function hotelIdeas(b){
   const H=HOTELS[b.stop],st=STOPS[b.stop].st,top=typeof HOTEL_TOP!=='undefined'&&HOTEL_TOP[b.stop];
