@@ -236,6 +236,7 @@ svg.map{display:block;width:100%;height:auto;max-height:68vh}
 .hero2>div:last-child{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 150px}
 .brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
 .brow .bar2{grid-column:1/-1}
+@media(max-width:520px){.chips.four{display:grid;grid-template-columns:auto auto auto auto;gap:6px;overflow:visible}.chips.four .chip{padding-left:4px;padding-right:4px;justify-content:center;text-align:center;font-size:14px}}
 .bgr{border-top:1px solid var(--line)}.bgr:first-of-type{border-top:0}
 .bgr summary{list-style:none;cursor:pointer;padding:12px 0;min-height:44px}
 .bgr summary::-webkit-details-marker{display:none}
@@ -1976,7 +1977,7 @@ const B_SEED=[
  {id:'s17',k:'stay',stop:'kwg',a:33,b:34,t:'Kawaguchiko (Ryokan mit Onsen und Fuji-Blick)'},
  {id:'s14',k:'stay',stop:'kyo',a:35,b:37,t:'Kyoto'},
  {id:'s15',k:'stay',stop:'osa',a:38,b:40,t:'Osaka'},
- {id:'l0',k:'leg',ty:'flug',a:0,booked:1,from:'Zürich',to:'Bangkok',t:'Thai TG973, ab ZRH 20:00, an BKK 12:35 (+1), ohne Umstieg, Koffer inkl. Gebucht über Gotogate (zusammen mit dem Rückflug)'},
+ {id:'l0',k:'leg',ty:'flug',a:0,booked:1,total:2125,from:'Zürich',to:'Bangkok',t:'Thai TG973, ab ZRH 20:00, an BKK 12:35 (+1), ohne Umstieg, Koffer inkl. Gebucht über Gotogate, der Preis gilt für Hin- und Rückflug zusammen'},
  {id:'l1',k:'leg',ty:'flug',a:5,from:'Bangkok',to:'Krabi',t:'Thai Vietjet VZ2342, 16:55 → 18:25, ohne Umstieg, ab Suvarnabhumi (BKK). Ca. 74 € p. P. + Koffer (Stand 27.12.2026). Günstiger ab Don Mueang (DMK): Thai Lion SL812 um 17:20 ca. 53 € oder Nok Air DD546 um 16:45 ca. 59 € p. P., beide + Koffer'},
  {id:'l2',k:'leg',ty:'boot',a:8,from:'Ao Nang',to:'Koh Lanta',t:'Mi 10.2.: Speedboat 13:00 (Bundhaya, ca. 1:50 Std., ca. 34 € p. P.) oder schon 7:50 (Satun Pakbara). Günstiger: Fähre ca. 19 € oder Minivan ca. 11–16 € p. P. (2,5–3,5 Std.). Auf 12go.asia buchen, Abholung am Hotel vorher bestätigen'},
  {id:'l3',k:'leg',ty:'boot',a:14,from:'Koh Lanta',to:'Koh Phi Phi',t:'Di 16.2.: Fähre 12:30 (Chaokoh oder Tigerline, ca. 30–60 Min., ca. 12–25 € p. P.), passt nach dem Check-out. Früher: 9:00 (Satun Pakbara/Chaokoh). Bundhaya fährt dienstags nicht. Auf 12go.asia buchen'},
@@ -2740,7 +2741,7 @@ const tempI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 /* ---------- Zustand ---------- */
 const ND=()=>DAYS.length;
-const state={kmode:'globe',trip:'a',tab:'heute',day:Math.min(42,Math.max(0,realDay())),pf:'all',mv:'world',sel:null,more:'home',bkv:'stay',ifs:'all',ifc:'all',iq:'',iqRaw:'',mc:'all',act:null,kd:null};
+const state={kmode:'globe',trip:'a',tab:'heute',day:Math.min(42,Math.max(0,realDay())),pf:'all',mv:'world',sel:null,more:'home',bkv:'flug',ifs:'all',ifc:'all',iq:'',iqRaw:'',mc:'all',act:null,kd:null};
 const DEF=()=>({done:{},vis:{},pl:{},custom:{book:[],pack:[]},bk:{},cbk:[],exp:[],set:{n1:'Darwin',n2:'Annika',buckets:Object.assign({},BUCKETS_DEF),rates:{THB:36.3,VND:27800,JPY:173,KRW:1550,USD:1.07},ratesAt:'27.12.2026'}});
 let store=null;
 function loadStore(j){
@@ -2830,6 +2831,18 @@ function payOnce(){
     if(n){save();if(!sheetEl)keep()}
   }catch(e){}
 }
+/* 1.1.2027: Annika hat die Hälfte der Langstreckenflüge schon an Darwin gezahlt. Vorhandenen Eintrag als ausgeglichen markieren, sonst anlegen. */
+function longOnce(){
+  try{
+    if(localStorage.getItem('asien27lang0101'))return;
+    const own=['bk:l5','bk:l10'],L=store.exp.filter(x=>x.cat==='flug'&&!own.includes(x.src)&&(x.bk==='lang'||x.src==='bk:l0'||x.src==='bk:l15'||num(x.eur)>=900));
+    let n=0;
+    if(L.length)L.forEach(x=>{if(x.shared&&x.settled===undefined){x.settled=true;n++}});
+    else if(!SYNC.meta.ts['x:xbkl0']){store.exp.push({id:'xbkl0',src:'bk:l0',date:'2026-11-28',eur:2125,cur:'EUR',amt:2125,cat:'flug',bk:'flug',who:'1',shared:true,settled:true,note:'Zürich → Bangkok und Osaka → Zürich'});n++}
+    localStorage.setItem('asien27lang0101','1');
+    if(n){save();if(!sheetEl)keep()}
+  }catch(e){}
+}
 const syncUrl=()=>SYNC.url.replace(/\s+/g,'').replace(/\/+$/,'').replace(/\.json$/,'')+'/'+TRIP.key+'.json';
 function syncUi(){const e=document.getElementById('syncmsg');if(e)e.textContent=SYNC.msg}
 async function syncNow(manual){
@@ -2852,7 +2865,7 @@ async function syncNow(manual){
       const w=await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:m.nv,t:m.nt,u:Date.now()})});
       if(!w.ok)throw new Error('Speichern fehlgeschlagen ('+w.status+')');
     }
-    SYNC.at=Date.now();SYNC.msg='Abgeglichen um '+new Date(SYNC.at).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})+' Uhr.';payOnce();
+    SYNC.at=Date.now();SYNC.msg='Abgeglichen um '+new Date(SYNC.at).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})+' Uhr.';payOnce();longOnce();
   }catch(err){const t=String(err&&err.message||err);SYNC.msg='Abgleich nicht möglich: '+t+(/\(40[13]\)/.test(t)?'. Die Datenbank lässt den Zugriff nicht zu: Regeln in Firebase prüfen und ob die Adresse mit dem geheimen Teil endet.':/\(404\)/.test(t)?'. Die Adresse stimmt nicht, bitte nochmals kopieren.':'')}
   SYNC.busy=false;syncUi();
 }
@@ -2863,7 +2876,7 @@ function syncSoon(){
 }
 function syncStart(){
   syncCfg();metaLoad();
-  if(!SYNC.url){payOnce();return}
+  if(!SYNC.url){payOnce();longOnce();return}
   SYNC.started=true;
   syncNow();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
@@ -2887,8 +2900,8 @@ function calc(){
   const E=store.exp,tot=BKT.reduce((a,b)=>a+num(store.set.buckets[b[0]]),0);
   const byB={},byC={},byD={},paid={'1':0,'2':0};let spent=0,net1=0;
   E.forEach(x=>{
-    spent+=x.eur;byB[bktOf(x)]=(byB[bktOf(x)]||0)+x.eur;byC[x.cat]=(byC[x.cat]||0)+x.eur;byD[x.date]=(byD[x.date]||0)+x.eur;paid[x.who]=(paid[x.who]||0)+x.eur;
-    if(x.shared)net1+=(x.who==='1'?x.eur:0)-x.eur/2;
+    spent+=x.eur;byB[bktOf(x)]=(byB[bktOf(x)]||0)+x.eur;byC[x.cat]=(byC[x.cat]||0)+x.eur;byD[x.date]=(byD[x.date]||0)+x.eur;if(x.shared&&x.settled){paid['1']+=x.eur/2;paid['2']+=x.eur/2}else paid[x.who]=(paid[x.who]||0)+x.eur;
+    if(x.shared&&!x.settled)net1+=(x.who==='1'?x.eur:0)-x.eur/2;
   });
   return {tot,spent,rest:tot-spent,byB,byC,byD,paid,net1};
 }
@@ -3094,7 +3107,7 @@ function useTrip
   try{loadStore(JSON.parse(localStorage.getItem(T.key)||'null'))}catch(e){}
   Object.keys(store.set.buckets).forEach(k=>{if(!(k in BUCKETS_DEF))delete store.set.buckets[k]});
   if(prev){store.set.n1=prev.set.n1;store.set.n2=prev.set.n2;Object.assign(store.set.rates,prev.set.rates);store.set.ratesAt=prev.set.ratesAt}
-  state.day=Math.min(ND()-1,Math.max(0,realDay()));state.kd=null;state.pf='all';state.mv='trip';state.sel=null;state.act=null;state.ifs='all';state.ifc='all';state.bkv='stay';
+  state.day=Math.min(ND()-1,Math.max(0,realDay()));state.kd=null;state.pf='all';state.mv='trip';state.sel=null;state.act=null;state.ifs='all';state.ifc='all';state.bkv='flug';
   try{localStorage.setItem('asien27trip',id)}catch(e){}
   metaLoad();jnLoad();if(SYNC.url)syncSoon();
 }
@@ -3805,14 +3818,14 @@ function bkCard(b){
 }
 function viewBuch(){
   const all=bks(),chip=(id,n)=>`<button class="chip" data-bkv="${id}" aria-pressed="${state.bkv===id}">${n}</button>`;
-  let h=`<div class="chips">${chip('stay','Unterkünfte')}${chip('leg','Transport')}${chip('act','Aktivitäten')}</div><div class="stack">`;
+  let h=`<div class="chips four">${chip('flug','Flüge')}${chip('leg','Transport')}${chip('stay','Hotels')}${chip('act','Aktivitäten')}</div><div class="stack">`;
   if(state.bkv==='stay'){
     const L=all.filter(b=>b.k==='stay'),dn=L.filter(b=>b.name).length,nights=L.reduce((a,b)=>a+b.b-b.a+1,0),ndone=L.filter(b=>b.name).reduce((a,b)=>a+b.b-b.a+1,0);
     h+=`<div class="card"><div class="cnt"><h2 style="font-size:22px">Wo ihr schlaft</h2><span class="mono">${dn} von ${L.length}</span></div><div class="bar2"><i style="width:${dn/L.length*100}%"></i></div><p class="note">${ndone} von ${nights} Nächten haben eine Unterkunft. Die Adresse braucht ihr für die Route in Google Maps.</p></div>`;
     h+=L.map(bkCard).join('');
-  }else if(state.bkv==='leg'){
-    const L=all.filter(b=>b.k==='leg'),dn=L.filter(b=>b.booked).length;
-    h+=`<div class="card"><div class="cnt"><h2 style="font-size:22px">Flüge und Züge</h2><span class="mono">${dn} von ${L.length} gebucht</span></div><div class="bar2"><i style="width:${dn/L.length*100}%"></i></div></div>`+L.map(bkCard).join('');
+  }else if(state.bkv==='flug'||state.bkv==='leg'){
+    const fl=state.bkv==='flug',L=all.filter(b=>b.k==='leg'&&(b.ty==='flug')===fl).sort((a,b)=>a.a-b.a),dn=L.filter(b=>b.booked).length;
+    h+=`<div class="card"><div class="cnt"><h2 style="font-size:22px">${fl?'Flüge':'Fähren, Züge und Busse'}</h2><span class="mono">${dn} von ${L.length} gebucht</span></div><div class="bar2"><i style="width:${L.length?dn/L.length*100:0}%"></i></div></div>`+L.map(bkCard).join('');
   }else{
     const L=all.filter(b=>b.k==='act').sort((a,b)=>a.a-b.a);
     h+=`<div class="card"><div class="cnt"><h2 style="font-size:22px">Aktivitäten und Tickets</h2><button class="btn pri sm" data-addact>+ Hinzufügen</button></div><p class="note">Kurse, Touren und Eintritte mit Zeit und Buchungsnummer.</p></div>`+L.map(bkCard).join('');
@@ -3830,7 +3843,7 @@ function viewGeld(){
    <div class="links"><button class="btn pri" data-addexp>+ Ausgabe</button><button data-budget>Budget anpassen</button></div></div>`;
   h+=`<div class="card"><h2 class="lbl">Budget nach Bereichen, für euch beide</h2>${BKT.map(([k,n])=>{const s=c.byB[k]||0,p=num(store.set.buckets[k]),P=TRIP.plan[k]||[],g=P.reduce((a,x)=>a+(planBooked(x[2])?x[1]:0),0);return `<details class="bgr"><summary><div class="brow"><span>${n}</span><span><b>${eur(p)}</b></span><div class="bar2"><i class="${s>p?'over':''}" style="width:${p?Math.min(100,s/p*100):(s?100:0)}%"></i></div><small>${g?'gebucht '+eur(g)+' · ':''}ausgegeben ${eur(s)}${s>p&&p>0?' · drüber':''}</small></div></summary><ul>${P.map(x=>`<li><span>${esc(x[0])}${planBooked(x[2])?' <span class="tag ok">✓ gebucht</span>':''}</span><b>${eur(x[1])}</b></li>`).join('')}</ul></details>`}).join('')}<p class="note">Tippe auf einen Bereich, um die Posten zu sehen. Die Summen sind gerundet. Stand der Schätzung: 1.1.2027.</p></div>`;
   const bal=Math.abs(c.net1);
-  h+=`<div class="card"><h2 class="lbl">Wer hat bezahlt</h2><div class="two"><div><b class="tn">${eur(c.paid['1']||0)}</b><small>${n1}</small></div><div><b class="tn">${eur(c.paid['2']||0)}</b><small>${n2}</small></div></div><p>${bal<1?'Alles ausgeglichen.':c.net1>0?`${n2} schuldet ${n1} <b>${eur2(bal)}</b>.`:`${n1} schuldet ${n2} <b>${eur2(bal)}</b>.`}</p><p class="note">Gerechnet nur für Ausgaben mit „Auf beide aufteilen“.</p></div>`;
+  h+=`<div class="card"><h2 class="lbl">Wer hat bezahlt</h2><div class="two"><div><b class="tn">${eur(c.paid['1']||0)}</b><small>${n1}</small></div><div><b class="tn">${eur(c.paid['2']||0)}</b><small>${n2}</small></div></div><p>${bal<1?'Alles ausgeglichen.':c.net1>0?`${n2} schuldet ${n1} <b>${eur2(bal)}</b>.`:`${n1} schuldet ${n2} <b>${eur2(bal)}</b>.`}</p><p class="note">Offen sind nur geteilte Ausgaben, deren Anteil noch nicht zurückgezahlt ist. Zurückgezahltes zählt bei beiden je zur Hälfte.</p></div>`;
   h+=`<div class="card"><h2 class="lbl">Wechselkurse und Rechner</h2>
    <div class="fld"><label for="cv-a">Betrag in Landeswährung</label><div class="rowf"><input id="cv-a" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 350"><select id="cv-c" aria-label="Währung">${CURS.filter(x=>x!=='EUR').map(x=>`<option value="${x}">${x} · ${CURN[x]}</option>`).join('')}</select></div></div>
    <p class="bigmoney" id="cv-o" style="font-size:28px">0,00 €</p>
@@ -3840,7 +3853,7 @@ function viewGeld(){
   h+=`<div class="card"><div class="cnt"><h2 class="lbl">Ausgaben</h2><span class="mono">${E.length}</span></div>`;
   if(!E.length)h+=`<p class="note">Noch keine Ausgaben. Mit „+ Ausgabe“ trägst du die erste ein. Auch gebuchte Flüge und Unterkünfte kannst du hier erfassen.</p>`;
   else{let last='';h+='<ul class="exp">';E.forEach(x=>{if(x.date!==last){h+=`</ul><div class="dayh"><span>${dl(x.date)}</span><span>${eur(c.byD[x.date])}</span></div><ul class="exp">`;last=x.date}
-    h+=`<li><span class="t"><b>${catName(x.cat)}</b><small>${x.cur!=='EUR'?nf0.format(x.amt)+' '+x.cur+' · ':''}${x.who==='1'?n1:n2}${x.shared?' · geteilt':''}${x.note?' · '+esc(x.note):''}</small></span><span class="a">${eur2(x.eur)}</span><button class="x ed" data-editexp="${x.id}" aria-label="Ausgabe ändern">✎</button><button class="x" data-delexp="${x.id}" aria-label="Ausgabe löschen">×</button></li>`});h+='</ul>'}
+    h+=`<li><span class="t"><b>${catName(x.cat)}</b><small>${x.cur!=='EUR'?nf0.format(x.amt)+' '+x.cur+' · ':''}${x.who==='1'?n1:n2}${x.shared?(x.settled?' · geteilt, ausgeglichen':' · geteilt'):''}${x.note?' · '+esc(x.note):''}</small></span><span class="a">${eur2(x.eur)}</span><button class="x ed" data-editexp="${x.id}" aria-label="Ausgabe ändern">✎</button><button class="x" data-delexp="${x.id}" aria-label="Ausgabe löschen">×</button></li>`});h+='</ul>'}
   return h+'</div></div>';
 }
 
@@ -4075,6 +4088,7 @@ function expForm(x){
    <div class="fld"><label for="e-date">Datum</label><input id="e-date" name="date" type="date" value="${x?x.date:iso(new Date())}" required></div>
    <fieldset class="fld"><legend>Bezahlt von</legend><div class="opts">${optRadio('who',[['1',esc(store.set.n1)],['2',esc(store.set.n2)]],x?x.who:'1')}</div></fieldset>
    <label class="chk"><input type="checkbox" name="shared" ${!x||x.shared?'checked':''}> Auf beide aufteilen</label>
+   <label class="chk"><input type="checkbox" name="settled" ${x&&x.settled?'checked':''}> Anteil ist schon zurückgezahlt</label>
    <div class="fld"><label for="e-note">Notiz</label><input id="e-note" name="note" type="text" placeholder="z. B. Pad Thai am Nachtmarkt" autocomplete="off" value="${x?esc(x.note||''):''}"></div>`;
 }
 function openExp(id){
@@ -4082,7 +4096,7 @@ function openExp(id){
   const form=openSheet(old?'Ausgabe ändern':'Ausgabe eintragen',expForm(old),(fd)=>{
     const amt=num(fd.get('amt'));if(!(amt>0))return false;const cur=fd.get('cur');
     if(old)store.exp=store.exp.filter(e=>e.id!==old.id);
-    store.exp.push({id:old?old.id:'x'+Date.now(),...(old&&old.src?{src:old.src}:{}),date:fd.get('date')||iso(new Date()),eur:Math.round(eurOf(amt,cur)*100)/100,cur,amt,cat:fd.get('cat'),bk:fd.get('cat'),who:fd.get('who'),shared:!!fd.get('shared'),note:String(fd.get('note')||'').trim()});
+    store.exp.push({id:old?old.id:'x'+Date.now(),...(old&&old.src?{src:old.src}:{}),date:fd.get('date')||iso(new Date()),eur:Math.round(eurOf(amt,cur)*100)/100,cur,amt,cat:fd.get('cat'),bk:fd.get('cat'),who:fd.get('who'),shared:!!fd.get('shared'),settled:!!fd.get('settled'),note:String(fd.get('note')||'').trim()});
     save();keep();
   },id?'Speichern':'Eintragen');
   const upd=()=>{const a=num($('#e-amt',form).value),c=$('#e-cur',form).value;$('#e-prev',form).textContent='= '+eur2(eurOf(a,c))};
@@ -4114,7 +4128,7 @@ function openBk(id){
     if(fd.get('bookexp')&&tot>0){
       const nb=Object.assign({},b,v),st=nb.stop?STOPS[nb.stop].st:stageOf(Math.min(ND()-1,nb.a)).id;
       const isLong=nb.a===0||nb.a===ND()-1,lty=nb.ty||(['l7','l8'].includes(nb.id)?'zug':'flug');
-      store.exp.push({id:was.id||'x'+Date.now(),src:'bk:'+id,date:was.date||iso(new Date()),eur:tot,cur:'EUR',amt:tot,cat:nb.k==='stay'?'unterkunft':nb.k==='leg'?(lty==='flug'?'flug':'transport'):'aktiv',bk:nb.k==='leg'?(isLong?'lang':'inner'):st,who:was.who||'1',shared:was.id?!!was.shared:true,note:bkTitle(nb)});
+      store.exp.push({id:was.id||'x'+Date.now(),src:'bk:'+id,date:was.date||iso(new Date()),eur:tot,cur:'EUR',amt:tot,cat:nb.k==='stay'?'unterkunft':nb.k==='leg'?(lty==='flug'?'flug':'transport'):'aktiv',bk:nb.k==='leg'?(isLong?'lang':'inner'):st,who:was.who||'1',shared:was.id?!!was.shared:true,settled:!!was.settled,note:bkTitle(nb)});
     }
     save();keep();
   });
