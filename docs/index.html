@@ -236,6 +236,16 @@ svg.map{display:block;width:100%;height:auto;max-height:68vh}
 .hero2>div:last-child{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 150px}
 .brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
 .brow .bar2{grid-column:1/-1}
+.bgr{border-top:1px solid var(--line)}.bgr:first-of-type{border-top:0}
+.bgr summary{list-style:none;cursor:pointer;padding:12px 0;min-height:44px}
+.bgr summary::-webkit-details-marker{display:none}
+.bgr summary .brow>span:first-child{font-weight:600}
+.bgr summary .brow>span:first-child::after{content:' ▾';color:var(--muted);font-weight:400}
+.bgr[open] summary .brow>span:first-child::after{content:' ▴'}
+.bgr summary small{grid-column:1/-1;color:var(--muted);font-size:13px}
+.bgr ul{list-style:none;margin:0;padding:0 0 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.bgr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.bgr li b{font-variant-numeric:tabular-nums;font-weight:600}
 .brow span:last-child{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);text-align:right}
 .stk{display:flex;height:16px;border-radius:5px;overflow:hidden;gap:2px;background:var(--surface2)}
 .stk i{display:block;min-width:3px}
@@ -2017,8 +2027,17 @@ const B_ENTRY=[
  {st:'jp',n:'Japan',r:'Visumfrei bis 90 Tage. Visit Japan Web ist optional und beschleunigt die Einreise. Die geplante Einreise-Genehmigung JESTA kommt frühestens 2028.',w:'Vor dem Flug nach Tokyo'}
 ];
 const B_RECO=['Die Route vom 9.12.2026: Thailand 17 Nächte, Nordvietnam 10 Nächte, Japan 13 Nächte, zusammen 40 Nächte. Südostasien zuerst, Japan zuletzt, weil die frühe Blüte (Kawazu, Pflaumen) Ende Februar und Anfang März zu sehen ist.','Nur einmal in den Süden fliegen (Bangkok–Krabi), danach Boote entlang der Inselkette. Koh Lanta bekommt sechs Nächte als ruhige Mitte der Reise, alle im selben Hotel. Die Aufteilung im Süden ist ein Vorschlag.','Drei Kurzflüge: Bangkok–Krabi (noch offen), Phuket–Hanoi (gebucht) und Hanoi–Tokyo (2.3. am Tag, direkt mit Vietjet, gebucht). Dazwischen Fähre, Bus, Zug und Shinkansen.','Vietnam ganz ohne Extraflug: Hanoi, Cao-Bang-Loop als Beifahrer mit Easy Rider (ruhiger als Ha Giang, mit dem Ban-Gioc-Wasserfall), drei Nächte Ninh Binh mit Reisfeldern und eine Nacht auf dem Schiff in der Lan-Ha-Bucht. Den Teil plant Annika.','Kawaguchiko statt Hakone: Der Fuji ist im Winter an 82–100 % der Vormittage zu sehen (Hakone 68–90 %), näher am Berg und mit Blick über den See. Ryokan mit Onsen und Fuji-Blick, Chureito-Pagode am Morgen.','In Japan nie doppelt fahren: Tokyo fünf Nächte am Stück, dann Kawaguchiko und vom Fuji mit Bus und Shinkansen über Mishima direkt nach Kyoto. So wechselt ihr das Hotel nur dreimal.','Kawazu ist nur noch ein optionaler Tagesausflug am 3.3., eher am Ende der Blüte (volle Blüte meist 12.–28.2., Fest bis 7.3.). Entscheiden Ende Februar, Alternative Kamakura.','Alles kostenlos stornierbar buchen, solange die Route nicht ganz fix ist. Das kostet im Median ca. 9 % mehr, für die ganze Reise ca. 200–280 €, in Thailand oft gar nichts.','Reihenfolge: 1. der Kurzflug Bangkok–Krabi, 2. Japan-Unterkünfte (Kyoto zuerst), 3. Thailand-Unterkünfte rund ums Neujahr, 4. Vietnam-Touren, 5. Versicherung, 6. E-Visum, TDAC und Visit Japan Web.','Fushimi Inari und Nishiki-Markt vor 9 Uhr besuchen, danach wird es sehr voll.','Golden Gai in Tokyo am besten ab etwa 20 Uhr. Viele Bars haben eine kleine Sitzgebühr und nur wenige Plätze.'];
-const B_BKT=[['lang','Langstreckenflug'],['inner','Flüge, Züge & Fähren Asien'],['th','Thailand'],['vn','Vietnam'],['jp','Japan'],['misc','Versicherung, Visa, eSIM']];
-const B_BUCKETS={lang:2125,inner:1825,th:2420,vn:1440,jp:2680,misc:440}; /* für 2, Stand 1.1.2027, Summe ca. 10.930 € */
+const B_BKT=[['unterkunft','Unterkunft'],['flug','Flüge'],['transport','Transport vor Ort'],['aktiv','Aktivitäten'],['essen','Essen und Trinken'],['sonst','Versicherung, Visa, Sonstiges']];
+const B_BUCKETS={unterkunft:2910,flug:3400,transport:900,aktiv:1550,essen:1650,sonst:440}; /* für 2, Stand 1.1.2027, Summe 10.850 € */
+/* Woraus sich jeder Bereich zusammensetzt: [Posten, € für 2, Buchungs-Ids]. Mit Id zeigt die App, ob es gebucht ist. */
+const B_PLAN={
+ unterkunft:[['Bangkok, 4 Nächte',140,['s1']],['Ao Nang, 3 Nächte',186,['s2']],['Koh Lanta, 6 Nächte',554,['s3']],['Koh Phi Phi, 3 Nächte',202,['s4']],['Nai Yang, 1 Nacht',110,['s5']],['Hanoi, 3 einzelne Nächte',138,['s6','s8','s10']],['Cao Bang, Aufpreis Privatzimmer',30],['Ninh Binh, 3 Nächte',209,['s16']],['Tokyo, 5 Nächte',570,['s11']],['Kawaguchiko, 2 Nächte',301,['s17']],['Kyoto, 3 Nächte',222,['s14']],['Osaka, 3 Nächte',233,['s15']],['Übernachtungssteuer Japan',15]],
+ flug:[['Zürich – Bangkok und Osaka – Zürich',2125,['l0','l15']],['Phuket – Hanoi',313,['l5']],['Hanoi – Tokyo',729,['l10']],['Bangkok – Krabi',132,['l1']],['Koffer Krabi und Hanoi (Schätzung)',100]],
+ transport:[['3 Fähren in Thailand',142],['Hanoi – Ninh Binh',20],['Züge und Bus Tokyo – Fuji – Kyoto – Osaka',214],['Züge Narita, KIX und Nara',52],['Taxi, Grab, Roller in Thailand',165],['Taxi und Grab in Vietnam',85],['Metro und Busse in Japan',140],['Puffer',82]],
+ aktiv:[['Bangkok: Tempel und Kochkurs',132],['Krabi: Railay und Hong Islands',108],['Koh Lanta: Koh Rok und Nationalpark',144],['Koh Phi Phi: Maya Bay',72],['Hanoi: Foodtour und Tempel',42],['Cao-Bang-Loop, 3 Tage mit Bus',498,['a4']],['Ninh Binh: Boote und Eintritte',54],['Schiff Lan-Ha-Bucht mit Übernachtung',230,['a5']],['Tokyo: teamLab, Shibuya Sky, Gärten',94],['Kawaguchiko: Seilbahn',14],['Kyoto: Tempel und Teezeremonie',94],['Nara und Osaka: Eintritte',64]],
+ essen:[['Thailand, 17 Tage zu ca. 35 €',595],['Vietnam, 10 Tage zu ca. 25 €',250],['Japan, 14 Tage zu ca. 57 €',805]],
+ sonst:[['Reiseversicherung',276],['E-Visum Vietnam für 2',47],['eSIM für 3 Länder',90],['Kleinkram',27]]
+};
 const B_DAYACTS=[
  [],
  ['bkk-yaowarat'],
@@ -2074,7 +2093,7 @@ const B_BOARD=[
 const B_COSTX={
  flights:[
   {leg:'Zürich → Bangkok',how:'Nonstop mit Thai TG973, 20:00 ab Zürich, 12:35 an Bangkok (+1 Tag)',when:'2.2.',price:'gebucht (Gotogate, zusammen mit dem Rückflug)',tip:'Erledigt.'},
-  {leg:'Bangkok → Krabi',how:'Nonstop mit Thai Vietjet VZ2342, 16:55–18:25 ab Suvarnabhumi',when:'7.2.',price:'ca. 74 € (Stand 27.12.2026)',tip:'Günstiger ab Don Mueang (DMK): Thai Lion SL812 um 17:20 für ca. 53 € oder Nok Air DD546 um 16:45 für ca. 59 €. Gepäck überall extra.'},
+  {leg:'Bangkok → Krabi',how:'Nonstop mit Thai Vietjet VZ2342, 16:55–18:25 ab Suvarnabhumi',when:'7.2.',price:'ca. 74 € (Stand 27.12.2026)',tip:'Günstiger ab Don Mueang (DMK): Nok Air DD546 um 16:45 für ca. 66 € (Stand 1.1.2027). Gepäck überall extra.'},
   {leg:'Phuket → Hanoi',how:'Thai AirAsia FD3026 + FD644, 15:30–20:15 mit Umstieg in Don Mueang',when:'20.2.',price:'gebucht, ca. 157 €',tip:'Erledigt. Zu zweit 313 €. Koffer prüfen und wenn nötig vorher dazubuchen.'},
   {leg:'Hanoi → Tokyo',how:'Nonstop mit Vietjet VJ934, 08:20–15:25 (Narita)',when:'2.3. (am Tag)',price:'gebucht, ca. 364 € mit Gepäck und Sitzplatz',tip:'Erledigt. Zu zweit ca. 729 €.'},
   {leg:'Osaka → Zürich',how:'Shanghai Airlines FM822 + China Eastern MU255, 19:00 ab KIX, 06:55 an Zürich (+1 Tag), Umstieg in Shanghai Pudong (5 h 10)',when:'15.3. (Montag)',price:'gebucht (Gotogate)',tip:'Ankunft am 16.3., ca. 19 h 55 gesamt.'}
@@ -2091,13 +2110,12 @@ const B_COSTX={
   {leg:'Kawaguchiko → Kyoto (Bus bis Mishima, dann Shinkansen)',price:'ca. 80 € (2.500 ¥ + 11.310 ¥)',tip:'Zusammen ca. 4 Std. Ohne Sitzplatzreservierung im Shinkansen 10.780 ¥.'}
  ],
  cats:[
-  {n:'Langstreckenflug (gebucht)',lo:1063,mid:1063,hi:1063,spar:'Gebucht über Gotogate.',mehr:'Miles & More (Star Alliance) nachtragen lassen.'},
-  {n:'3 Flüge in Asien inkl. Koffer',lo:620,mid:677,hi:700,spar:'Thai Lion nach Krabi. Gebucht: Phuket–Hanoi (ca. 157 € p. P.) und Hanoi–Tokyo (ca. 364 € p. P.).',mehr:'Mehr Koffer dazubuchen.'},
-  {n:'Unterkunft (40 Nächte)',lo:1180,mid:1420,hi:2285,spar:'Auf Koh Lanta ein einfaches Hotel ohne Pool.',mehr:'Villa mit Privatpool auf Koh Lanta, Fuji-Blick in Kawaguchiko, größere Zimmer in Tokyo.'},
+  {n:'Unterkunft (40 Nächte)',lo:1180,mid:1455,hi:2285,spar:'Auf Koh Lanta ein einfaches Hotel ohne Pool, in Ninh Binh The Sun statt Bungalow (ca. 100 € weniger zu zweit).',mehr:'Villa mit Privatpool auf Koh Lanta, Fuji-Blick in Kawaguchiko, größere Zimmer in Tokyo.'},
+  {n:'Flüge (bis auf Krabi gebucht)',lo:1650,mid:1700,hi:1740,spar:'Nur noch Bangkok–Krabi ist offen: ab Don Mueang fliegen und mit wenig Gepäck reisen.',mehr:'Mehr Koffer dazubuchen.'},
+  {n:'Transport vor Ort',lo:380,mid:450,hi:585,spar:'Fähre statt Speedboat, Metro, Bus und Songthaew.',mehr:'Öfter Taxi und Grab, Mietroller auf Lanta.'},
+  {n:'Aktivitäten und Eintritte',lo:615,mid:775,hi:900,spar:'Tempel, Märkte und Strände statt Touren.',mehr:'Zusätzliche Touren, private Boote, bessere Kabine in der Lan-Ha-Bucht.'},
   {n:'Essen und Trinken',lo:650,mid:825,hi:1000,spar:'Streetfood, Konbini-Frühstück, Mittagsmenüs in Japan.',mehr:'Restaurants, Izakaya, Golden-Gai-Abende, Ryokan-Dinner.'},
-  {n:'Aktivitäten und Eintritte',lo:615,mid:710,hi:845,spar:'Tempel, Märkte und Strände statt Touren.',mehr:'Maya-Bay-Boot, Koh Rok, Cao-Bang-Loop, Schiff in der Lan-Ha-Bucht, teamLab, Kochkurs.'},
-  {n:'Fähren, Züge, Busse und Nahverkehr',lo:415,mid:555,hi:585,spar:'Fähre statt Speedboat, Metro, Bus und Songthaew.',mehr:'Taxi und Grab, Mietroller auf Lanta.'},
-  {n:'Visa, eSIM, Versicherung',lo:190,mid:220,hi:220,spar:'Nur das Vietnam-E-Visum (ca. 25 USD) ist Pflicht.',mehr:'Versicherung mit Rücktransport und Motorrad-Mitfahrer.'}
+  {n:'Versicherung, Visa, eSIM',lo:190,mid:220,hi:220,spar:'Nur das Vietnam-E-Visum (ca. 25 USD) ist Pflicht.',mehr:'Versicherung mit Rücktransport und Motorrad-Mitfahrer.'}
  ]
 };
 const B_QUELLEN=[
@@ -2859,15 +2877,17 @@ const bks=()=>SEED.concat(store.cbk).map(b=>Object.assign({},b,store.bk[b.id]||{
 const stayAt=i=>bks().find(b=>b.k==='stay'&&i>=b.a&&i<=b.b);
 const bkTitle=b=>b.k==='stay'?(b.name||'Noch nicht eingetragen'):b.k==='leg'?`${b.from} → ${b.to}`:b.t;
 const catName=k=>(CATS.find(c=>c[0]===k)||[0,'Sonstiges'])[1];
-const bktName=k=>(BKT.find(c=>c[0]===k)||[0,k])[1];
+/* Bereich einer Ausgabe = ihre Kategorie. Einkaufen und Unbekanntes zählen zu „Sonstiges“. */
+const bktOf=x=>BKT.some(c=>c[0]===x.cat)?x.cat:'sonst';
+const planBooked=ids=>!!ids&&ids.every(id=>{const b=bks().find(x=>x.id===id);return b&&(b.booked||(b.k==='stay'&&b.name))});
 const mapsQ=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const eurOf=(amt,cur)=>cur==='EUR'?amt:amt/(store.set.rates[cur]||1);
 
 function calc(){
-  const E=store.exp,tot=Object.values(store.set.buckets).reduce((a,b)=>a+num(b),0);
+  const E=store.exp,tot=BKT.reduce((a,b)=>a+num(store.set.buckets[b[0]]),0);
   const byB={},byC={},byD={},paid={'1':0,'2':0};let spent=0,net1=0;
   E.forEach(x=>{
-    spent+=x.eur;byB[x.bk]=(byB[x.bk]||0)+x.eur;byC[x.cat]=(byC[x.cat]||0)+x.eur;byD[x.date]=(byD[x.date]||0)+x.eur;paid[x.who]=(paid[x.who]||0)+x.eur;
+    spent+=x.eur;byB[bktOf(x)]=(byB[bktOf(x)]||0)+x.eur;byC[x.cat]=(byC[x.cat]||0)+x.eur;byD[x.date]=(byD[x.date]||0)+x.eur;paid[x.who]=(paid[x.who]||0)+x.eur;
     if(x.shared)net1+=(x.who==='1'?x.eur:0)-x.eur/2;
   });
   return {tot,spent,rest:tot-spent,byB,byC,byD,paid,net1};
@@ -3050,11 +3070,11 @@ function eurize(t){
 }
 
 const TRIPS={
- b:{id:'b',key:'asien27b',name:'Asienreise',tag:'Nordvietnam mit Cao-Bang-Loop und Ninh Binh, Japan mit Kawaguchiko',start:B_START,stages:B_STAGES,order:B_ORDER,route:B_ROUTE,routeDay:B_ROUTE_DAY,segDay:B_SEG_DAY,routeMeta:B_ROUTE_META,days:B_DAYS,seed:B_SEED,frist:B_FRIST,book:B_BOOK,entry:B_ENTRY,reco:B_RECO,bkt:B_BKT,dayacts:B_DAYACTS,
+ b:{id:'b',key:'asien27b',name:'Asienreise',tag:'Nordvietnam mit Cao-Bang-Loop und Ninh Binh, Japan mit Kawaguchiko',start:B_START,stages:B_STAGES,order:B_ORDER,route:B_ROUTE,routeDay:B_ROUTE_DAY,segDay:B_SEG_DAY,routeMeta:B_ROUTE_META,days:B_DAYS,seed:B_SEED,frist:B_FRIST,book:B_BOOK,entry:B_ENTRY,reco:B_RECO,bkt:B_BKT,plan:B_PLAN,dayacts:B_DAYACTS,
   viewkeys:['world','all','th','vn','jp'],viewAll:{n:'Asien',bb:[95,3.5,143,41],lvl:0},
   reglbl:[['th','THAILAND',99.4,11.2,'middle'],['vn','VIETNAM',110,18.6,'start'],['jp','JAPAN',140.8,32.6,'middle']],
   buckets:B_BUCKETS,first:'bkk',last:'osa',
-  costNote:'Zu zweit ca. 10.930 € mit den ausgewählten Hotels und Flügen (vorher ca. 12.100 €), inklusive Essen und gebuchter Langstrecke. Tokyo ist mit Comfort ERA und Osaka mit Dotonbori Royal II gerechnet. Ohne Tauchkurs, Kawazu-Ausflug und Souvenirs. Stand 1.1.2027.',
+  costNote:'Zu zweit ca. 10.850 € mit den ausgewählten Hotels und Flügen, inklusive Essen und gebuchter Langstrecke. Neu geschätzt am 1.1.2027, Tokyo ist mit Comfort ERA und Osaka mit APA Namba gerechnet. Ohne Tauchkurs, Kawazu-Ausflug und Souvenirs.',
   costTotal:'ca. 4.700–6.700 €',
   costTip:'Schon eingerechnet: günstigere Hotels und die gebuchten Flüge nach Hanoi und Tokyo. Weitere Hebel: Fähren statt Speedboat und Thai Lion nach Krabi.',
   flight:'Zürich → Bangkok (Di 2.2., nonstop) und Osaka → Zürich (Mo 15.3., über Shanghai) sind gebucht, ebenso Phuket–Hanoi (20.2., AirAsia, Umstieg Bangkok) und Hanoi–Tokyo (2.3., Vietjet direkt). Offen ist nur noch Bangkok–Krabi (7.2.). Fähren, Busse, Fuji Excursion, Fuji-Bus und Shinkansen übernehmen den Rest.',
@@ -3093,28 +3113,13 @@ try{if(!localStorage.getItem('asien27merged')){const o=JSON.parse(localStorage.g
     uni(store.exp,o.exp);uni(store.cbk,o.cbk);if(o.custom){uni(store.custom.book,o.custom.book);uni(store.custom.pack,o.custom.pack)}
     if(n)save();}
   localStorage.setItem('asien27merged','1')}}catch(e){}
-/* 28.11.2026: Langstreckenflüge sind gebucht, Plan fix 2.125 € (einmalig auf allen Geräten setzen). */
+/* 28.11.2026: Langstreckenflüge sind gebucht (einmalig auf allen Geräten abhaken). */
 try{if(!localStorage.getItem('asien27flown')){store.done.book1=1;save();localStorage.setItem('asien27flown','1')}}catch(e){}
-try{if(!localStorage.getItem('asien27lang2125')){store.set.buckets.lang=2125;save();localStorage.setItem('asien27lang2125','1')}}catch(e){}
 /* 27.12.2026: Neue Kurse und Plan-Beträge aus dem Preischeck. Nur ersetzen, was noch auf dem alten Vorgabewert steht. */
 try{if(!localStorage.getItem('asien27preise2712')){
-  const R={THB:[38,36.3],VND:[29000,27800],JPY:[165,173],USD:[1.1,1.07]},B={inner:1200,th:1790,vn:1380,jp:2850,misc:1120};
+  const R={THB:[38,36.3],VND:[29000,27800],JPY:[165,173],USD:[1.1,1.07]};
   if(!store.set.ratesAt&&Object.keys(R).every(k=>store.set.rates[k]===R[k][0])){Object.keys(R).forEach(k=>{store.set.rates[k]=R[k][1]});store.set.ratesAt='27.12.2026'}
-  Object.keys(B).forEach(k=>{if(num(store.set.buckets[k])===B[k])store.set.buckets[k]=B_BUCKETS[k]});
   save();localStorage.setItem('asien27preise2712','1')}}catch(e){}
-/* 28.12.2026: Sparplan (günstigere Hotels, Koh Lanta geteilt, China Southern). Nur ersetzen, was noch auf dem Wert vom 27.12. steht. */
-try{if(!localStorage.getItem('asien27sparen2812')){
-  const B={inner:1780,th:3290,vn:1610,jp:2840};let n=0;
-  Object.keys(B).forEach(k=>{if(num(store.set.buckets[k])===B[k]){store.set.buckets[k]=B_BUCKETS[k];n++}});
-  if(n)save();localStorage.setItem('asien27sparen2812','1')}}catch(e){}
-/* 31.12.2026: Koh Lanta wieder ein Hotel (Andawa). */
-try{if(!localStorage.getItem('asien27lanta3112')){if(num(store.set.buckets.th)===2560){store.set.buckets.th=B_BUCKETS.th;save()}localStorage.setItem('asien27lanta3112','1')}}catch(e){}
-/* 31.12.2026: Ao Nang jetzt At Thara statt Palm Tree (ausgebucht). */
-try{if(!localStorage.getItem('asien27krabi3112')){if(num(store.set.buckets.th)===2400){store.set.buckets.th=B_BUCKETS.th;save()}localStorage.setItem('asien27krabi3112','1')}}catch(e){}
-/* 1.1.2027: Hanoi–Tokyo mit Vietjet gebucht (729 € statt geplanter 440 €). */
-try{if(!localStorage.getItem('asien27vj934')){if(num(store.set.buckets.inner)===1550){store.set.buckets.inner=B_BUCKETS.inner;save()}localStorage.setItem('asien27vj934','1')}}catch(e){}
-/* 1.1.2027: Phuket–Hanoi gebucht (313 € statt geplanter 330 €). */
-try{if(!localStorage.getItem('asien27fd3026')){if(num(store.set.buckets.inner)===1840){store.set.buckets.inner=B_BUCKETS.inner;save()}localStorage.setItem('asien27fd3026','1')}}catch(e){}
 
 /* ---------- Ansichten ---------- */
 function wxCard(stop,i,rl){
@@ -3823,9 +3828,7 @@ function viewGeld(){
    <div><span class="lbl">${over?'Über Budget':'Noch übrig'}</span><span class="bigmoney">${eur(Math.abs(c.rest))}</span><span class="note">${eur(c.spent)} von ${eur(c.tot)}</span></div></div>
    <div class="two"><div><b class="tn">${eur(daily)}</b><small>Richtwert pro ${rl>=0&&rl<=ND()-1?'Resttag':'Reisetag'}</small></div><div><b class="tn">${eur(c.byD[iso(new Date())]||0)}</b><small>heute ausgegeben</small></div></div>
    <div class="links"><button class="btn pri" data-addexp>+ Ausgabe</button><button data-budget>Budget anpassen</button></div></div>`;
-  h+=`<div class="card"><h2 class="lbl">Nach Bereich: Ist und Plan</h2>${BKT.map(([k,n])=>{const s=c.byB[k]||0,p=num(store.set.buckets[k]);return `<div class="brow"><span>${n}</span><span>${eur(s)} / ${eur(p)}${s>p&&p>0?' · drüber':''}</span><div class="bar2"><i class="${s>p?'over':''}" style="width:${p?Math.min(100,s/p*100):(s?100:0)}%"></i></div></div>`}).join('')}</div>`;
-  const tc=c.spent||1;
-  h+=`<div class="card"><h2 class="lbl">Nach Kategorie</h2><div class="stk" role="img" aria-label="Ausgaben nach Kategorie">${CATS.map((x,j)=>(c.byC[x[0]]?`<i style="background:var(--k${j+1});width:${c.byC[x[0]]/tc*100}%"></i>`:'')).join('')}</div><div class="legend2">${CATS.map((x,j)=>`<span style="--c:var(--k${j+1})"><i class="sw"></i>${x[1]}<b>${eur(c.byC[x[0]]||0)}</b></span>`).join('')}</div></div>`;
+  h+=`<div class="card"><h2 class="lbl">Budget nach Bereichen, für euch beide</h2>${BKT.map(([k,n])=>{const s=c.byB[k]||0,p=num(store.set.buckets[k]),P=TRIP.plan[k]||[],g=P.reduce((a,x)=>a+(planBooked(x[2])?x[1]:0),0);return `<details class="bgr"><summary><div class="brow"><span>${n}</span><span><b>${eur(p)}</b></span><div class="bar2"><i class="${s>p?'over':''}" style="width:${p?Math.min(100,s/p*100):(s?100:0)}%"></i></div><small>${g?'gebucht '+eur(g)+' · ':''}ausgegeben ${eur(s)}${s>p&&p>0?' · drüber':''}</small></div></summary><ul>${P.map(x=>`<li><span>${esc(x[0])}${planBooked(x[2])?' <span class="tag ok">✓ gebucht</span>':''}</span><b>${eur(x[1])}</b></li>`).join('')}</ul></details>`}).join('')}<p class="note">Tippe auf einen Bereich, um die Posten zu sehen. Die Summen sind gerundet. Stand der Schätzung: 1.1.2027.</p></div>`;
   const bal=Math.abs(c.net1);
   h+=`<div class="card"><h2 class="lbl">Wer hat bezahlt</h2><div class="two"><div><b class="tn">${eur(c.paid['1']||0)}</b><small>${n1}</small></div><div><b class="tn">${eur(c.paid['2']||0)}</b><small>${n2}</small></div></div><p>${bal<1?'Alles ausgeglichen.':c.net1>0?`${n2} schuldet ${n1} <b>${eur2(bal)}</b>.`:`${n1} schuldet ${n2} <b>${eur2(bal)}</b>.`}</p><p class="note">Gerechnet nur für Ausgaben mit „Auf beide aufteilen“.</p></div>`;
   h+=`<div class="card"><h2 class="lbl">Wechselkurse und Rechner</h2>
@@ -3837,7 +3840,7 @@ function viewGeld(){
   h+=`<div class="card"><div class="cnt"><h2 class="lbl">Ausgaben</h2><span class="mono">${E.length}</span></div>`;
   if(!E.length)h+=`<p class="note">Noch keine Ausgaben. Mit „+ Ausgabe“ trägst du die erste ein. Auch gebuchte Flüge und Unterkünfte kannst du hier erfassen.</p>`;
   else{let last='';h+='<ul class="exp">';E.forEach(x=>{if(x.date!==last){h+=`</ul><div class="dayh"><span>${dl(x.date)}</span><span>${eur(c.byD[x.date])}</span></div><ul class="exp">`;last=x.date}
-    h+=`<li><span class="t"><b>${catName(x.cat)} · ${esc(bktName(x.bk))}</b><small>${x.cur!=='EUR'?nf0.format(x.amt)+' '+x.cur+' · ':''}${x.who==='1'?n1:n2}${x.shared?' · geteilt':''}${x.note?' · '+esc(x.note):''}</small></span><span class="a">${eur2(x.eur)}</span><button class="x ed" data-editexp="${x.id}" aria-label="Ausgabe ändern">✎</button><button class="x" data-delexp="${x.id}" aria-label="Ausgabe löschen">×</button></li>`});h+='</ul>'}
+    h+=`<li><span class="t"><b>${catName(x.cat)}</b><small>${x.cur!=='EUR'?nf0.format(x.amt)+' '+x.cur+' · ':''}${x.who==='1'?n1:n2}${x.shared?' · geteilt':''}${x.note?' · '+esc(x.note):''}</small></span><span class="a">${eur2(x.eur)}</span><button class="x ed" data-editexp="${x.id}" aria-label="Ausgabe ändern">✎</button><button class="x" data-delexp="${x.id}" aria-label="Ausgabe löschen">×</button></li>`});h+='</ul>'}
   return h+'</div></div>';
 }
 
@@ -4067,10 +4070,8 @@ function openSheet(title,body,onSave,label){
 }
 const optRadio=(name,list,val)=>list.map(([k,n])=>`<label class="opt"><input type="radio" name="${name}" value="${k}" ${k===val?'checked':''}><span>${n}</span></label>`).join('');
 function expForm(x){
-  const rl=realDay(),st=stageOf(state.day),defB=x?x.bk:((rl>=0&&rl<=ND()-1)?st.id:'misc');
   return `<div class="fld"><label for="e-amt">Betrag</label><div class="rowf"><input id="e-amt" name="amt" type="text" inputmode="decimal" autocomplete="off" min="0" required value="${x?x.amt:''}"><select id="e-cur" name="cur" aria-label="Währung">${CURS.map(c=>`<option value="${c}" ${c===(x?x.cur:'EUR')?'selected':''}>${c} · ${CURN[c]}</option>`).join('')}</select></div><p class="mono" id="e-prev">= ${x?eur2(x.eur):'0,00 €'}</p></div>
    <fieldset class="fld"><legend>Kategorie</legend><div class="opts">${optRadio('cat',CATS,x?x.cat:'essen')}</div></fieldset>
-   <div class="fld"><label for="e-bk">Bereich</label><select id="e-bk" name="bk">${BKT.map(([k,n])=>`<option value="${k}" ${k===defB?'selected':''}>${n}</option>`).join('')}</select></div>
    <div class="fld"><label for="e-date">Datum</label><input id="e-date" name="date" type="date" value="${x?x.date:iso(new Date())}" required></div>
    <fieldset class="fld"><legend>Bezahlt von</legend><div class="opts">${optRadio('who',[['1',esc(store.set.n1)],['2',esc(store.set.n2)]],x?x.who:'1')}</div></fieldset>
    <label class="chk"><input type="checkbox" name="shared" ${!x||x.shared?'checked':''}> Auf beide aufteilen</label>
@@ -4081,12 +4082,11 @@ function openExp(id){
   const form=openSheet(old?'Ausgabe ändern':'Ausgabe eintragen',expForm(old),(fd)=>{
     const amt=num(fd.get('amt'));if(!(amt>0))return false;const cur=fd.get('cur');
     if(old)store.exp=store.exp.filter(e=>e.id!==old.id);
-    store.exp.push({id:old?old.id:'x'+Date.now(),...(old&&old.src?{src:old.src}:{}),date:fd.get('date')||iso(new Date()),eur:Math.round(eurOf(amt,cur)*100)/100,cur,amt,cat:fd.get('cat'),bk:fd.get('bk'),who:fd.get('who'),shared:!!fd.get('shared'),note:String(fd.get('note')||'').trim()});
+    store.exp.push({id:old?old.id:'x'+Date.now(),...(old&&old.src?{src:old.src}:{}),date:fd.get('date')||iso(new Date()),eur:Math.round(eurOf(amt,cur)*100)/100,cur,amt,cat:fd.get('cat'),bk:fd.get('cat'),who:fd.get('who'),shared:!!fd.get('shared'),note:String(fd.get('note')||'').trim()});
     save();keep();
   },id?'Speichern':'Eintragen');
   const upd=()=>{const a=num($('#e-amt',form).value),c=$('#e-cur',form).value;$('#e-prev',form).textContent='= '+eur2(eurOf(a,c))};
   form.addEventListener('input',upd);
-  form.addEventListener('change',e=>{if(e.target.name==='cat'){const b=$('#e-bk',form);if(e.target.value==='flug'&&!['lang','inner'].includes(b.value))b.value='inner'}});
 }
 function bkForm(b){
   const f=(id,lab,val,ph,type)=>`<div class="fld"><label for="${id}">${lab}</label><input id="${id}" name="${id}" type="${type==='number'?'text" inputmode="decimal" autocomplete="off':type||'text'}" value="${esc(val||'')}" placeholder="${esc(ph||'')}" autocomplete="off"></div>`;
@@ -4128,7 +4128,7 @@ function openAct(){
 }
 function openBudget(){
   const s=store.set.buckets;
-  openSheet('Budget anpassen',BKT.map(([k,n])=>`<div class="fld"><label for="b-${k}">${n} in €</label><input id="b-${k}" name="${k}" type="text" inputmode="decimal" autocomplete="off" min="0" value="${num(s[k])}"></div>`).join('')+'<p class="note">Das Gesamtbudget ist die Summe aller Bereiche. Vorgabe: etwa 11.000 € für zwei, abgeleitet aus eurem Plan.</p>',fd=>{
+  openSheet('Budget anpassen',BKT.map(([k,n])=>`<div class="fld"><label for="b-${k}">${n} in €</label><input id="b-${k}" name="${k}" type="text" inputmode="decimal" autocomplete="off" min="0" value="${num(s[k])}"></div>`).join('')+'<p class="note">Das Gesamtbudget ist die Summe aller Bereiche. Vorgabe: etwa 10.850 € für zwei, abgeleitet aus eurem Plan.</p>',fd=>{
     BKT.forEach(([k])=>{store.set.buckets[k]=Math.max(0,num(fd.get(k)))});save();keep();
   });
 }
